@@ -2,7 +2,7 @@
 
 A minimal, human-ergonomic portfolio built with [Eleventy](https://www.11ty.dev/) and [Bun](https://bun.sh/).
 
-**Live:** [eleventy-portfolio-forever.vercel.app](https://eleventy-portfolio-forever.vercel.app)
+**Live:** Deploy via Vercel/Netlify (see [Deployment](#deployment))
 
 ---
 
@@ -181,10 +181,15 @@ Open any file in `_data/` and edit the exported arrays/objects. Changes hot-relo
 
 This site is built as static HTML and can be deployed anywhere.
 
-**Vercel** (recommended):
+> **Note:** GitHub Pages does not support private repositories on free plans. Use Vercel or Netlify for private repo deploys.
+
+**Vercel** (recommended for private repos):
 ```bash
 # Install Vercel CLI
 bun add -g vercel
+
+# Login (one-time)
+vercel login
 
 # Deploy
 vercel --prod
@@ -195,12 +200,15 @@ vercel --prod
 # Install Netlify CLI
 bun add -g netlify-cli
 
+# Login (one-time)
+netlify login
+
 # Deploy
 netlify deploy --prod --dir=_site
 ```
 
-**GitHub Pages:**
-Push to a repository and enable Pages from the `_site` branch, or use a GitHub Action to build and deploy.
+**GitHub Pages** (requires public repo or Pro plan):
+Push to a repository and enable Pages from the `gh-pages` branch, or use a GitHub Action to build and deploy.
 
 **Any static host:**
 Run `bun run build` and upload the `_site/` directory.
