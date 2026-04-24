@@ -1,0 +1,18 @@
+export const skills = [
+  { name: "Motion Design", category: "design", proficiency: 0.85, yearsUsed: 6 },
+  { name: "UX & Product Design", category: "design", proficiency: 0.75, yearsUsed: 5 },
+  { name: "Visual Design", category: "design", proficiency: 0.9, yearsUsed: 8 },
+  { name: "Sound Design", category: "design", proficiency: 0.7, yearsUsed: 4 },
+  { name: "3D & CGI", category: "design", proficiency: 0.8, yearsUsed: 5 },
+  { name: "Unreal Engine", category: "technology", proficiency: 0.75, yearsUsed: 3 },
+  { name: "Rhino & Grasshopper", category: "technology", proficiency: 0.7, yearsUsed: 4 },
+  { name: "WebGPU & WASM", category: "technology", proficiency: 0.8, yearsUsed: 3 },
+  { name: "Three.js & WebGL", category: "technology", proficiency: 0.85, yearsUsed: 5 },
+  { name: "Hardware & Sensors", category: "technology", proficiency: 0.65, yearsUsed: 3 },
+  { name: "Creative Coding", category: "technology", proficiency: 0.9, yearsUsed: 8 },
+  { name: "Art Direction", category: "art", proficiency: 0.85, yearsUsed: 6 },
+  { name: "Filmmaking", category: "art", proficiency: 0.8, yearsUsed: 5 },
+  { name: "Lighting Design", category: "art", proficiency: 0.75, yearsUsed: 4 },
+  { name: "Digital Fabrication", category: "art", proficiency: 0.6, yearsUsed: 2 },
+  { name: "Illustration", category: "art", proficiency: 0.7, yearsUsed: 6 },
+];

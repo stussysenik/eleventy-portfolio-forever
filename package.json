@@ -1,0 +1,20 @@
+{
+  "name": "eleventy-portfolio-forever",
+  "version": "1.0.0",
+  "description": "Stüssy Senik portfolio — built with Eleventy + Bun",
+  "type": "module",
+  "scripts": {
+    "dev": "bunx @11ty/eleventy --serve --watch --port=3000",
+    "build": "bunx @11ty/eleventy",
+    "clean": "rm -rf _site",
+    "serve": "bunx @11ty/eleventy --serve --port=3000",
+    "debug": "DEBUG=Eleventy* bunx @11ty/eleventy",
+    "new:post": "bun scripts/new-post.ts",
+    "new:work": "bun scripts/new-work.ts",
+    "new:page": "bun scripts/new-page.ts",
+    "check": "bun scripts/check-links.ts"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.5"
+  }
+}

@@ -1,0 +1,480 @@
+/**
+ * HUMAN CSS
+ * ----------
+ * No frameworks. No build steps. No breakpoints.
+ * Just fluid tokens, good defaults, and simple layout primitives.
+ *
+ * Principles:
+ * 1. One file. Everything lives here.
+ * 2. Fluid everything — type, space, measure. No media queries needed.
+ * 3. Layout primitives (stack, cluster, box, center) do the heavy lifting.
+ * 4. Color and type are tokens. Change one value, change the world.
+ * 5. Default styles are usable. You rarely need to add classes to prose.
+ */
+
+/* ─────────────────────────────────────────────
+   FONTS
+   ───────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Rubik+Spray+Paint&family=Rubik:wght@400;500;600;700&display=swap');
+
+/* ─────────────────────────────────────────────
+   FLUID TOKENS
+   ───────────────────────────────────────────── */
+:root {
+  /* Type scale: one reference size, everything scales with viewport */
+  --text-xs:   clamp(0.70rem, 0.68rem + 0.09vw, 0.80rem);
+  --text-sm:   clamp(0.80rem, 0.76rem + 0.18vw, 1.00rem);
+  --text-base: clamp(1.00rem, 0.92rem + 0.36vw, 1.25rem);
+  --text-md:   clamp(1.15rem, 1.04rem + 0.50vw, 1.50rem);
+  --text-lg:   clamp(1.35rem, 1.16rem + 0.89vw, 2.00rem);
+  --text-xl:   clamp(1.65rem, 1.32rem + 1.43vw, 2.75rem);
+  --text-2xl:  clamp(2.00rem, 1.48rem + 2.14vw, 3.75rem);
+  --text-3xl:  clamp(2.50rem, 1.68rem + 3.21vw, 5.00rem);
+
+  /* Spacing scale: exponential, fluid */
+  --space-3xs: clamp(0.25rem, 0.22rem + 0.13vw, 0.38rem);
+  --space-2xs: clamp(0.50rem, 0.46rem + 0.18vw, 0.69rem);
+  --space-xs:  clamp(0.75rem, 0.68rem + 0.31vw, 1.06rem);
+  --space-s:   clamp(1.00rem, 0.90rem + 0.45vw, 1.50rem);
+  --space-m:   clamp(1.50rem, 1.34rem + 0.71vw, 2.25rem);
+  --space-l:   clamp(2.00rem, 1.78rem + 0.98vw, 3.00rem);
+  --space-xl:  clamp(3.00rem, 2.68rem + 1.43vw, 4.50rem);
+  --space-2xl: clamp(4.00rem, 3.56rem + 1.96vw, 6.00rem);
+  --space-3xl: clamp(6.00rem, 5.34rem + 2.95vw, 9.00rem);
+
+  /* Measure (max line length for reading) */
+  --measure: 65ch;
+  --measure-wide: 75ch;
+  --measure-narrow: 55ch;
+
+  /* Colors (dark default) */
+  --bg:              #0a0a0a;
+  --surface:         #111111;
+  --surface-raised:  #1a1a1a;
+  --text:            #e8e8e8;
+  --text-secondary:  #a0a0a0;
+  --text-muted:      #6e6e6e;
+  --accent:          #4ade80;
+  --accent-dim:      #22c55e;
+  --border:          #262626;
+  --border-strong:   #3a3a3a;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg:              #fafafa;
+  --surface:         #ffffff;
+  --surface-raised:  #f5f5f5;
+  --text:            #171717;
+  --text-secondary:  #525252;
+  --text-muted:      #737373;
+  --accent:          #16a34a;
+  --accent-dim:      #15803d;
+  --border:          #e5e5e5;
+  --border-strong:   #d4d4d4;
+
+  /* Radii */
+  --radius-sm:  0.25rem;
+  --radius-md:  0.5rem;
+
+  /* Fonts */
+  --font-body:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Font layers — switch the entire UI personality */
+[data-font="inter"]      { --font-body: 'Inter', system-ui, sans-serif; }
+[data-font="rubik"]      { --font-body: 'Rubik', system-ui, sans-serif; }
+[data-font="graffiti"]   { --font-body: 'Rubik Spray Paint', 'Rubik', cursive; }
+[data-font="verdana"]    { --font-body: Verdana, Geneva, sans-serif; }
+[data-font="helvetica"]  { --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+[data-font="arial"]      { --font-body: Arial, 'Helvetica Neue', sans-serif; }
+
+/* Graffiti mode gets extra personality */
+[data-font="graffiti"] h1,
+[data-font="graffiti"] .hero-name {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root {
+  /* Timing */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+/* ─────────────────────────────────────────────
+   GLOBAL RESET / BASE
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* Default typography for raw HTML/Markdown content */
+:is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-3xl); }
+h2 { font-size: var(--text-2xl); }
+h3 { font-size: var(--text-xl); }
+h4 { font-size: var(--text-lg); }
+h5 { font-size: var(--text-md); }
+h6 { font-size: var(--text-base); }
+
+p, ul, ol {
+  max-width: var(--measure);
+}
+
+p {
+  margin-block: var(--space-xs);
+}
+
+:is(ul, ol) {
+  padding-left: var(--space-s);
+}
+
+:is(ul, ol) li + li {
+  margin-top: var(--space-3xs);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+a:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin-block: var(--space-l);
+}
+
+/* Inline code */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface);
+  padding: 0.15em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+pre {
+  background: var(--surface);
+  padding: var(--space-s);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  max-width: 100%;
+}
+pre code {
+  background: none;
+  padding: 0;
+}
+
+/* ─────────────────────────────────────────────
+   LAYOUT PRIMITIVES
+   These do one thing well. Compose them.
+   ───────────────────────────────────────────── */
+
+/* CENTER: constrain width and center */
+.center {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.center-wide {
+  max-width: var(--measure-wide);
+  margin-inline: auto;
+}
+.center-narrow {
+  max-width: var(--measure-narrow);
+  margin-inline: auto;
+}
+
+/* BOX: padding that scales */
+.box {
+  padding: var(--space-s);
+}
+.box-m {
+  padding: var(--space-m);
+}
+.box-l {
+  padding: var(--space-l);
+}
+.box-xl {
+  padding: var(--space-xl);
+}
+
+/* STACK: vertical rhythm. Space between children only. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.stack > * {
+  margin-block: 0;
+}
+.stack > * + * {
+  margin-block-start: var(--space, var(--space-s));
+}
+.stack-xs  { --space: var(--space-xs); }
+.stack-s   { --space: var(--space-s); }
+.stack-m   { --space: var(--space-m); }
+.stack-l   { --space: var(--space-l); }
+.stack-xl  { --space: var(--space-xl); }
+.stack-2xl { --space: var(--space-2xl); }
+
+/* CLUSTER: horizontal grouping, wraps naturally */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space, var(--space-xs));
+  align-items: center;
+}
+.cluster-xs  { --space: var(--space-xs); }
+.cluster-s   { --space: var(--space-s); }
+.cluster-m   { --space: var(--space-m); }
+
+/* SPLIT: sidebar-style two-column */
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+.split > :first-child {
+  flex-grow: 1;
+  flex-basis: 50%;
+}
+.split > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-width: 50%;
+}
+
+/* ─────────────────────────────────────────────
+   COMPOSITIONS (page-level patterns)
+   ───────────────────────────────────────────── */
+
+/* Page wrapper */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header area */
+.site-header {
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Main content */
+.site-main {
+  flex: 1;
+  padding-block: var(--space-xl);
+}
+
+/* Footer */
+.site-footer {
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* ─────────────────────────────────────────────
+   COMPONENTS (portfolio-specific)
+   ───────────────────────────────────────────── */
+
+/* Section header pattern */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-m);
+}
+.section-marker {
+  color: var(--accent);
+  font-size: var(--text-sm);
+}
+.section-title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.section-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+.section-count::before { content: "["; }
+.section-count::after  { content: "]"; }
+
+/* Entry list (works, talks, etc.) */
+.entry-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.entry-list > li + li {
+  border-top: 1px solid var(--border);
+}
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-s);
+  padding-block: var(--space-xs);
+}
+.entry-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  min-width: 6ch;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.entry-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  flex-grow: 1;
+}
+.entry-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.entry-links {
+  display: flex;
+  gap: var(--space-s);
+}
+.entry-links a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* Skill bars */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: var(--space-m);
+}
+.skill-name {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  display: block;
+}
+.skill-bar {
+  height: 3px;
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  margin-top: var(--space-3xs);
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+}
+.skill-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  display: block;
+  margin-top: var(--space-3xs);
+}
+
+/* Tool chips */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  padding: var(--space-3xs) var(--space-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+.chip-highlight {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* Social links */
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-s);
+}
+.link-list a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* Category headings */
+.category-title {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin-top: var(--space-l);
+  margin-bottom: var(--space-s);
+}
+
+/* Availability badge */
+.badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+}
+
+/* ─────────────────────────────────────────────
+   UTILITIES (use sparingly)
+   ───────────────────────────────────────────── */
+.font-mono { font-family: var(--font-mono); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-accent { color: var(--accent); }
+.border-top { border-top: 1px solid var(--border); }
+.border-bottom { border-bottom: 1px solid var(--border); }
+.gap-s { gap: var(--space-s); }
+.gap-m { gap: var(--space-m); }

@@ -1,0 +1,46 @@
+export const galleryItems = [
+  {
+    id: "threejs",
+    title: "Three.js",
+    thumbnail: "/gallery/threejs.jpg",
+    category: ["technology"],
+    year: 2010,
+    featured: true,
+  },
+  {
+    id: "under-neon",
+    title: "Under Neon Lights",
+    thumbnail: "/gallery/neon.jpg",
+    category: ["film", "art"],
+    year: 2017,
+    featured: true,
+  },
+  {
+    id: "3d-comic",
+    title: "3D Comic",
+    thumbnail: "/gallery/comic.jpg",
+    category: ["technology", "art"],
+    year: 2020,
+  },
+  {
+    id: "model-viewer",
+    title: "<model-viewer>",
+    thumbnail: "/gallery/model-viewer.jpg",
+    category: ["technology"],
+    year: 2018,
+  },
+  {
+    id: "crystal",
+    title: "Crystal",
+    thumbnail: "/gallery/crystal.jpg",
+    category: ["art", "technology"],
+    year: 2017,
+  },
+  {
+    id: "obsolidian",
+    title: "Obsolidian",
+    thumbnail: "/gallery/obsolidian.jpg",
+    category: ["technology"],
+    year: 2020,
+  },
+];

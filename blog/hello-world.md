@@ -1,0 +1,17 @@
+---
+layout: base.njk
+title: Hello World
+---
+
+# Hello World
+
+This is the first post on this site.
+
+The goal here is radical simplicity:
+
+- **Markdown** for content
+- **One CSS file** for everything
+- **Fluid tokens** so nothing breaks at any size
+- **No frameworks**, no build steps for styling
+
+When you want to write, you open a `.md` file. When you want to change how something looks, you open `assets/style.css`. That's it.
