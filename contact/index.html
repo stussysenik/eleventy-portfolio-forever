@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Stüssy Senik</title>
+  <meta name="description" content="Building at the intersection of engineering, creative production, and design — from code to camera">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    /* Prevent FOUC — apply saved preferences before first paint */
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      const savedFont = localStorage.getItem('font') || 'inter';
+      document.documentElement.setAttribute('data-font', savedFont);
+    })();
+  </script>
+</head>
+<body class="page">
+
+  <header class="site-header">
+    <div class="center-wide box-m">
+      <nav class="cluster cluster-m" style="justify-content:space-between;">
+        <div class="cluster cluster-m">
+          <a href="/" style="font-weight:600; color:var(--text);">Stüssy Senik</a>
+          <span style="color:var(--text-muted);">/</span>
+          <a href="/works/">Works</a>
+          <a href="/about/">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="cluster cluster-m" style="gap:var(--space-xs);">
+          <!-- Font Switcher -->
+          <select id="font-switcher" aria-label="Choose typeface" style="
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            padding: var(--space-3xs) var(--space-xs);
+            cursor: pointer;
+          ">
+            <option value="inter" style="font-family:'Inter',sans-serif;">Inter</option>
+            <option value="rubik" style="font-family:'Rubik',sans-serif;">Rubik</option>
+            <option value="graffiti" style="font-family:'Rubik Spray Paint',cursive;">Rubik Graffiti</option>
+            <option value="verdana" style="font-family:Verdana,sans-serif;">Verdana</option>
+            <option value="helvetica" style="font-family:'Helvetica Neue',Helvetica,sans-serif;">Helvetica</option>
+            <option value="arial" style="font-family:Arial,sans-serif;">Arial</option>
+          </select>
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle theme" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);padding:0;">
+            <span id="theme-icon">◐</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="center-wide box-m">
+      <h1>Contact</h1>
+<p>Write your content here.</p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="center-wide box-m">
+      <div class="cluster" style="justify-content:space-between;">
+        <span>Stüssy Senik — Edition 01</span>
+        <span>January 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Theme Toggle */
+    (function() {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const root = document.documentElement;
+      function updateIcon() {
+        icon.textContent = root.getAttribute('data-theme') === 'light' ? '◑' : '◐';
+      }
+      updateIcon();
+      btn.addEventListener('click', function() {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          root.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateIcon();
+      });
+    })();
+
+    /* Font Switcher */
+    (function() {
+      const select = document.getElementById('font-switcher');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('font') || 'inter';
+      select.value = saved;
+      select.addEventListener('change', function() {
+        const font = select.value;
+        root.setAttribute('data-font', font);
+        localStorage.setItem('font', font);
+      });
+    })();
+  </script>
+</body>
+</html>

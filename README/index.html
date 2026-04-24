@@ -1,0 +1,224 @@
+<h1>Eleventy Portfolio Forever</h1>
+<p>A minimal, human-ergonomic portfolio built with <a href="https://www.11ty.dev/">Eleventy</a> and <a href="https://bun.sh/">Bun</a>.</p>
+<p><strong>Live:</strong> <a href="https://eleventy-portfolio-forever.vercel.app">eleventy-portfolio-forever.vercel.app</a></p>
+<hr>
+<h2>Table of Contents</h2>
+<ul>
+<li><a href="#why-this-exists">Why this exists</a></li>
+<li><a href="#principles">Principles</a></li>
+<li><a href="#installation">Installation</a></li>
+<li><a href="#usage">Usage</a></li>
+<li><a href="#project-structure">Project structure</a></li>
+<li><a href="#adding-content">Adding content</a></li>
+<li><a href="#commands">Commands</a></li>
+<li><a href="#deployment">Deployment</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+<hr>
+<h2>Why this exists</h2>
+<p>Most portfolio frameworks ship with build steps, CSS preprocessors, JavaScript bundlers, and a mountain of config. This project pushes back on all of that. It exists because:</p>
+<ol>
+<li><strong>Writing should be easy.</strong> A blog post should be a Markdown file, not a component.</li>
+<li><strong>Styling should be understandable.</strong> One CSS file, fluid tokens, layout primitives. No Tailwind, no Sass, no PostCSS pipeline.</li>
+<li><strong>Hot reload should cover everything.</strong> Edit a data file, a template, or a stylesheet — the change appears instantly.</li>
+<li><strong>The site should feel personal.</strong> Switch the entire typeface (Inter, Rubik, Graffiti, Helvetica, Verdana, Arial) and watch the UI shell transform.</li>
+</ol>
+<p>This is a portfolio for humans, not for build tools.</p>
+<hr>
+<h2>Principles</h2>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>How it's applied</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One file for CSS</strong></td>
+<td><code>assets/style.css</code> contains fluid tokens, layout primitives, and all component styles. No preprocessors.</td>
+</tr>
+<tr>
+<td><strong>Fluid everything</strong></td>
+<td>Type and spacing scale via <code>clamp()</code>. Zero media queries.</td>
+</tr>
+<tr>
+<td><strong>Layout primitives</strong></td>
+<td><code>.stack</code>, <code>.cluster</code>, <code>.center</code>, <code>.box</code>, <code>.split</code> — compose them like LEGO.</td>
+</tr>
+<tr>
+<td><strong>Markdown for content</strong></td>
+<td>Blog posts, about pages, etc. are <code>.md</code> files with YAML front matter.</td>
+</tr>
+<tr>
+<td><strong>Nunjucks for structure</strong></td>
+<td>Layouts and pages that loop over data use <code>.njk</code>.</td>
+</tr>
+<tr>
+<td><strong>JS for data</strong></td>
+<td><code>_data/*.js</code> exports plain arrays/objects. Edit data, it renders everywhere.</td>
+</tr>
+<tr>
+<td><strong>No frameworks</strong></td>
+<td>No React, no Vue, no Tailwind. Just HTML, CSS, and a static site generator.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Installation</h2>
+<p>Requires <a href="https://bun.sh/">Bun</a>.</p>
+<pre><code class="language-bash"># Clone
+git clone &lt;repo-url&gt;
+cd eleventy-portfolio-forever
+
+# Install dependencies
+bun install
+</code></pre>
+<p>That's it. One command.</p>
+<hr>
+<h2>Usage</h2>
+<pre><code class="language-bash"># Start dev server with hot reload
+bun run dev
+
+# Build for production
+bun run build
+
+# Serve the built site without watching
+bun run serve
+
+# Clean build output
+bun run clean
+
+# Debug mode (verbose)
+bun run debug
+
+# Check for broken internal links
+bun run check
+</code></pre>
+<p>The dev server runs on <code>http://localhost:3000</code> by default.</p>
+<hr>
+<h2>Project Structure</h2>
+<pre><code>.
+├── assets/
+│   └── style.css              # One CSS file — fluid tokens + primitives
+│
+├── _data/                     # Global data (available in all templates)
+│   ├── profile.js             # Name, bio, location, availability
+│   ├── works.js               # Project entries
+│   ├── talks.js               # Talks + interviews
+│   ├── skills.js              # Skills matrix
+│   ├── tools.js               # Tools list
+│   ├── social.js              # Social links
+│   └── gallery.js             # Gallery items
+│
+├── _includes/layouts/
+│   └── base.njk               # Base layout — nav, footer, theme/font switchers
+│
+├── index.njk                  # Homepage
+├── works.md                   # Works index page
+├── about.md                   # About page
+├── blog.md                    # Blog listing
+├── contact.md                 # Contact page
+├── blog/
+│   └── hello-world.md         # Blog post
+│
+├── eleventy.config.js         # Eleventy configuration
+├── package.json               # Bun scripts + dependencies
+└── scripts/                   # Scaffolding utilities
+    ├── new-post.ts
+    ├── new-work.ts
+    ├── new-page.ts
+    └── check-links.ts
+</code></pre>
+<hr>
+<h2>Adding Content</h2>
+<h3>New blog post</h3>
+<pre><code class="language-bash">bun run new:post &quot;My Post Title&quot;
+</code></pre>
+<p>Creates <code>blog/my-post-title/index.md</code> with front matter. Add <code>--draft</code> to hide it from builds.</p>
+<h3>New work/project</h3>
+<pre><code class="language-bash">bun run new:work &quot;Project Name&quot;
+</code></pre>
+<p>Appends a new entry to <code>_data/works.js</code>. Appears on the homepage and works page instantly.</p>
+<h3>New page</h3>
+<pre><code class="language-bash">bun run new:page &quot;Page Title&quot;
+</code></pre>
+<p>Creates a new top-level <code>.md</code> page. Add a link to the nav in <code>_includes/layouts/base.njk</code>.</p>
+<h3>Edit existing data</h3>
+<p>Open any file in <code>_data/</code> and edit the exported arrays/objects. Changes hot-reload in dev mode.</p>
+<hr>
+<h2>Commands</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bun run dev</code></td>
+<td>Start dev server with HMR on <code>:3000</code></td>
+</tr>
+<tr>
+<td><code>bun run build</code></td>
+<td>Static build to <code>_site/</code></td>
+</tr>
+<tr>
+<td><code>bun run serve</code></td>
+<td>Serve <code>_site/</code> without watching</td>
+</tr>
+<tr>
+<td><code>bun run clean</code></td>
+<td>Delete <code>_site/</code></td>
+</tr>
+<tr>
+<td><code>bun run debug</code></td>
+<td>Verbose Eleventy output</td>
+</tr>
+<tr>
+<td><code>bun run check</code></td>
+<td>Scan for broken internal links</td>
+</tr>
+<tr>
+<td><code>bun run new:post &quot;Title&quot;</code></td>
+<td>Scaffold a blog post</td>
+</tr>
+<tr>
+<td><code>bun run new:post &quot;Title&quot; --draft</code></td>
+<td>Scaffold a hidden draft</td>
+</tr>
+<tr>
+<td><code>bun run new:work &quot;Name&quot;</code></td>
+<td>Add a work entry</td>
+</tr>
+<tr>
+<td><code>bun run new:page &quot;Title&quot;</code></td>
+<td>Create a top-level page</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Deployment</h2>
+<p>This site is built as static HTML and can be deployed anywhere.</p>
+<p><strong>Vercel</strong> (recommended):</p>
+<pre><code class="language-bash"># Install Vercel CLI
+bun add -g vercel
+
+# Deploy
+vercel --prod
+</code></pre>
+<p><strong>Netlify:</strong></p>
+<pre><code class="language-bash"># Install Netlify CLI
+bun add -g netlify-cli
+
+# Deploy
+netlify deploy --prod --dir=_site
+</code></pre>
+<p><strong>GitHub Pages:</strong>
+Push to a repository and enable Pages from the <code>_site</code> branch, or use a GitHub Action to build and deploy.</p>
+<p><strong>Any static host:</strong>
+Run <code>bun run build</code> and upload the <code>_site/</code> directory.</p>
+<hr>
+<h2>License</h2>
+<p>MIT — do what you want.</p>

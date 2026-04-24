@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stüssy Senik</title>
+  <meta name="description" content="Building at the intersection of engineering, creative production, and design — from code to camera">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    /* Prevent FOUC — apply saved preferences before first paint */
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      const savedFont = localStorage.getItem('font') || 'inter';
+      document.documentElement.setAttribute('data-font', savedFont);
+    })();
+  </script>
+</head>
+<body class="page">
+
+  <header class="site-header">
+    <div class="center-wide box-m">
+      <nav class="cluster cluster-m" style="justify-content:space-between;">
+        <div class="cluster cluster-m">
+          <a href="/" style="font-weight:600; color:var(--text);">Stüssy Senik</a>
+          <span style="color:var(--text-muted);">/</span>
+          <a href="/works/">Works</a>
+          <a href="/about/">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="cluster cluster-m" style="gap:var(--space-xs);">
+          <!-- Font Switcher -->
+          <select id="font-switcher" aria-label="Choose typeface" style="
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            padding: var(--space-3xs) var(--space-xs);
+            cursor: pointer;
+          ">
+            <option value="inter" style="font-family:'Inter',sans-serif;">Inter</option>
+            <option value="rubik" style="font-family:'Rubik',sans-serif;">Rubik</option>
+            <option value="graffiti" style="font-family:'Rubik Spray Paint',cursive;">Rubik Graffiti</option>
+            <option value="verdana" style="font-family:Verdana,sans-serif;">Verdana</option>
+            <option value="helvetica" style="font-family:'Helvetica Neue',Helvetica,sans-serif;">Helvetica</option>
+            <option value="arial" style="font-family:Arial,sans-serif;">Arial</option>
+          </select>
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" aria-label="Toggle theme" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);padding:0;">
+            <span id="theme-icon">◐</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="center-wide box-m">
+      
+<!-- Hero -->
+<div class="stack stack-xl" style="margin-bottom:var(--space-2xl);">
+  <div class="stack stack-xs">
+    <h1>Stüssy Senik</h1>
+    <p class="text-secondary" style="font-size:var(--text-md); font-weight:500;">
+      Design Engineer · Creative Producer
+    </p>
+  </div>
+
+  <p class="text-secondary" style="max-width:var(--measure-narrow); line-height:1.7;">
+    Building at the intersection of engineering, creative production, and design — from code to camera
+  </p>
+
+  <p class="font-mono text-muted" style="font-size:var(--text-xs);">
+    NYC / PRAGUE
+    
+      <span class="badge" style="margin-left:var(--space-xs);">· Available for work</span>
+    
+  </p>
+</div>
+
+<!-- Works -->
+<section class="stack stack-xl" id="works" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Works</h2>
+    <span class="section-count">12</span>
+  </div>
+
+  <ul class="entry-list">
+    
+    <li class="entry">
+      <span class="entry-date">2026.01</span>
+      <span class="entry-title">mymind.com clone</span>
+      
+        <span class="entry-meta">personal software</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://curate-your-own-network.stussysenik.com" target="_blank" rel="noopener noreferrer">personal software</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2026.01</span>
+      <span class="entry-title">iPod emulator</span>
+      
+        <span class="entry-meta">tool</span>
+      
+      
+        <span class="entry-meta">JavaScript, WebGL, ARKit</span>
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://ipod-music.vercel.app" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2026.01</span>
+      <span class="entry-title">spinning wheel AR face filter lottery</span>
+      
+        <span class="entry-meta">tool</span>
+      
+      
+        <span class="entry-meta">JavaScript, WebGL, ARKit</span>
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://spinning-wheel-filter.vercel.app" target="_blank" rel="noopener noreferrer">try here</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">uyr-problem</span>
+      
+        <span class="entry-meta">tool</span>
+      
+      
+        <span class="entry-meta">JavaScript, WebGL</span>
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://uyr-problem.vercel.app" target="_blank" rel="noopener noreferrer">cooking</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">infinite checklist</span>
+      
+        <span class="entry-meta">tool</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://infinite-checklist.vercel.app" target="_blank" rel="noopener noreferrer">todo</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">typewriter that doesn&#39;t delete, or can&#39;t go back</span>
+      
+        <span class="entry-meta">tool</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://clean-writer.vercel.app" target="_blank" rel="noopener noreferrer">try here</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">ARE YOU HAVING A CREATIVE BLOCK?</span>
+      
+        <span class="entry-meta">art</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://creative-block.vercel.app" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">AR b-boy filter</span>
+      
+        <span class="entry-meta">AR/XR</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://bboy-filter.vercel.app" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2024.11</span>
+      <span class="entry-title">PH-213 - Electricity, Current and Magnetism concepts viz</span>
+      
+        <span class="entry-meta">science</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://ph213.vercel.app" target="_blank" rel="noopener noreferrer">https</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2025.02</span>
+      <span class="entry-title">DVD corner video animation</span>
+      
+        <span class="entry-meta">art</span>
+      
+      
+        <span class="entry-meta">Three.js, WebGL</span>
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://dvd-video-animation.vercel.app" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2024.10</span>
+      <span class="entry-title">@WAVELENGTH RADIO</span>
+      
+        <span class="entry-meta">music DJ</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="https://wavelength-radio.vercel.app" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+    <li class="entry">
+      <span class="entry-date">2026.04</span>
+      <span class="entry-title">Neon Dreams AR</span>
+      
+        <span class="entry-meta">technology</span>
+      
+      
+      
+        <span class="entry-links">
+          
+            <a href="#" target="_blank" rel="noopener noreferrer">link</a>
+          
+        </span>
+      
+    </li>
+    
+  </ul>
+</section>
+
+<!-- Skills -->
+<section class="stack stack-xl" id="skills" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Skills</h2>
+  </div>
+
+  
+  
+    <h3 class="category-title">design</h3>
+    <div class="skill-grid">
+      
+        
+        <div>
+          <span class="skill-name">Motion Design</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 85%"></div>
+          </div>
+          <span class="skill-meta">
+            85% · 6 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">UX &amp; Product Design</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 75%"></div>
+          </div>
+          <span class="skill-meta">
+            75% · 5 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Visual Design</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 90%"></div>
+          </div>
+          <span class="skill-meta">
+            90% · 8 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Sound Design</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 70%"></div>
+          </div>
+          <span class="skill-meta">
+            70% · 4 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">3D &amp; CGI</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 80%"></div>
+          </div>
+          <span class="skill-meta">
+            80% · 5 yrs
+          </span>
+        </div>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+    <h3 class="category-title">technology</h3>
+    <div class="skill-grid">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <div>
+          <span class="skill-name">Unreal Engine</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 75%"></div>
+          </div>
+          <span class="skill-meta">
+            75% · 3 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Rhino &amp; Grasshopper</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 70%"></div>
+          </div>
+          <span class="skill-meta">
+            70% · 4 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">WebGPU &amp; WASM</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 80%"></div>
+          </div>
+          <span class="skill-meta">
+            80% · 3 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Three.js &amp; WebGL</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 85%"></div>
+          </div>
+          <span class="skill-meta">
+            85% · 5 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Hardware &amp; Sensors</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 65%"></div>
+          </div>
+          <span class="skill-meta">
+            65% · 3 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Creative Coding</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 90%"></div>
+          </div>
+          <span class="skill-meta">
+            90% · 8 yrs
+          </span>
+        </div>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+    <h3 class="category-title">art</h3>
+    <div class="skill-grid">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+        <div>
+          <span class="skill-name">Art Direction</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 85%"></div>
+          </div>
+          <span class="skill-meta">
+            85% · 6 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Filmmaking</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 80%"></div>
+          </div>
+          <span class="skill-meta">
+            80% · 5 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Lighting Design</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 75%"></div>
+          </div>
+          <span class="skill-meta">
+            75% · 4 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Digital Fabrication</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 60%"></div>
+          </div>
+          <span class="skill-meta">
+            60% · 2 yrs
+          </span>
+        </div>
+        
+      
+        
+        <div>
+          <span class="skill-name">Illustration</span>
+          <div class="skill-bar">
+            <div class="skill-bar-fill" style="width: 70%"></div>
+          </div>
+          <span class="skill-meta">
+            70% · 6 yrs
+          </span>
+        </div>
+        
+      
+    </div>
+  
+</section>
+
+<!-- Tools -->
+<section class="stack stack-xl" id="tools" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Tools</h2>
+  </div>
+
+  
+  
+    <h3 class="category-title">software</h3>
+    <div class="chip-list">
+      
+        
+          <span class="chip ">
+            Unreal Engine 5
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Rhino 3D
+          </span>
+        
+      
+        
+          <span class="chip chip-highlight">
+            Blender
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Cinema 4D
+          </span>
+        
+      
+        
+          <span class="chip chip-highlight">
+            After Effects
+          </span>
+        
+      
+        
+          <span class="chip ">
+            DaVinci Resolve
+          </span>
+        
+      
+        
+          <span class="chip chip-highlight">
+            Figma
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Ableton Live
+          </span>
+        
+      
+        
+          <span class="chip ">
+            TouchDesigner
+          </span>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+    <h3 class="category-title">language</h3>
+    <div class="chip-list">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <span class="chip chip-highlight">
+            TypeScript
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Python
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Rust
+          </span>
+        
+      
+        
+          <span class="chip ">
+            GLSL/WGSL
+          </span>
+        
+      
+        
+          <span class="chip ">
+            C++
+          </span>
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+    <h3 class="category-title">framework</h3>
+    <div class="chip-list">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <span class="chip chip-highlight">
+            Three.js
+          </span>
+        
+      
+        
+          <span class="chip chip-highlight">
+            SvelteKit
+          </span>
+        
+      
+        
+          <span class="chip ">
+            React
+          </span>
+        
+      
+        
+          <span class="chip ">
+            WebGPU
+          </span>
+        
+      
+        
+      
+        
+      
+        
+      
+    </div>
+  
+    <h3 class="category-title">hardware</h3>
+    <div class="chip-list">
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          <span class="chip ">
+            Arduino
+          </span>
+        
+      
+        
+          <span class="chip ">
+            Raspberry Pi
+          </span>
+        
+      
+        
+          <span class="chip ">
+            ARRI / RED Cameras
+          </span>
+        
+      
+    </div>
+  
+</section>
+
+<!-- Talks -->
+<section class="stack stack-xl" id="talks" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Talks</h2>
+    <span class="section-count">1</span>
+  </div>
+
+  <ul class="entry-list">
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">26&#39; season</span>
+      
+        <span class="entry-links">
+          
+            <a href="#">info</a>
+          
+        </span>
+      
+    </li>
+    
+  </ul>
+</section>
+
+<!-- Interviews -->
+<section class="stack stack-xl" id="interviews" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Interviews</h2>
+    <span class="section-count">1</span>
+  </div>
+
+  <ul class="entry-list">
+    
+    <li class="entry">
+      <span class="entry-date">2025.12</span>
+      <span class="entry-title">good things are coming (soon)</span>
+      
+        <span class="entry-links">
+          
+            <a href="#">link</a>
+          
+        </span>
+      
+    </li>
+    
+  </ul>
+</section>
+
+<!-- Identity / Social -->
+<section class="stack stack-xl" id="identity" style="margin-bottom:var(--space-2xl);">
+  <div class="section-header">
+    <span class="section-marker">&#9670;</span>
+    <h2 class="section-title">Identity</h2>
+    <span class="section-count">10</span>
+  </div>
+
+  <div class="link-list">
+    
+      <a href="https://on.soundcloud.com/b7PpyyqCuScmugtNZc" target="_blank" rel="noopener noreferrer">soundcloud</a>
+    
+      <a href="https://www.imdb.com/name/nm14502866/" target="_blank" rel="noopener noreferrer">imdb</a>
+    
+      <a href="https://github.com/stussysenik" target="_blank" rel="noopener noreferrer">github</a>
+    
+      <a href="https://www.linkedin.com/in/mxzou" target="_blank" rel="noopener noreferrer">linkedin</a>
+    
+      <a href="https://instagram.com/mx.zou" target="_blank" rel="noopener noreferrer">instagram</a>
+    
+      <a href="https://x.com/mx_zou" target="_blank" rel="noopener noreferrer">x</a>
+    
+      <a href="#" target="_blank" rel="noopener noreferrer">dribbble</a>
+    
+      <a href="#" target="_blank" rel="noopener noreferrer">behance</a>
+    
+      <a href="#" target="_blank" rel="noopener noreferrer">letterboxd</a>
+    
+      <a href="#" target="_blank" rel="noopener noreferrer">storygraph</a>
+    
+    <a href="mailto:itsmxzou@gmail.com">email</a>
+  </div>
+</section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="center-wide box-m">
+      <div class="cluster" style="justify-content:space-between;">
+        <span>Stüssy Senik — Edition 01</span>
+        <span>January 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Theme Toggle */
+    (function() {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const root = document.documentElement;
+      function updateIcon() {
+        icon.textContent = root.getAttribute('data-theme') === 'light' ? '◑' : '◐';
+      }
+      updateIcon();
+      btn.addEventListener('click', function() {
+        const isLight = root.getAttribute('data-theme') === 'light';
+        if (isLight) {
+          root.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          root.setAttribute('data-theme', 'light');
+          localStorage.setItem('theme', 'light');
+        }
+        updateIcon();
+      });
+    })();
+
+    /* Font Switcher */
+    (function() {
+      const select = document.getElementById('font-switcher');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('font') || 'inter';
+      select.value = saved;
+      select.addEventListener('change', function() {
+        const font = select.value;
+        root.setAttribute('data-font', font);
+        localStorage.setItem('font', font);
+      });
+    })();
+  </script>
+</body>
+</html>
