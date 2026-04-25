@@ -14,6 +14,7 @@ A minimal, human-ergonomic portfolio built with [Eleventy](https://www.11ty.dev/
 - [Usage](#usage)
 - [Project structure](#project-structure)
 - [Adding content](#adding-content)
+- [Browser-based editing (CMS)](#browser-based-editing-cms)
 - [Commands](#commands)
 - [Deployment](#deployment)
 - [License](#license)
@@ -157,6 +158,43 @@ Creates a new top-level `.md` page. Add a link to the nav in `_includes/layouts/
 ### Edit existing data
 
 Open any file in `_data/` and edit the exported arrays/objects. Changes hot-reload in dev mode.
+
+---
+
+## Browser-based editing (CMS)
+
+For on-the-go editing straight from the browser, this site includes **[Decap CMS](https://decapcms.org/)** at `/admin`.
+
+### Why Decap CMS?
+
+- **No database required** — it edits the actual Markdown files in your Git repo.
+- **Zero runtime cost** — the CMS is just static files; your site stays 100% static.
+- **Works from anywhere** — open `yoursite.com/admin`, log in with GitHub, write a post, hit publish. Decap commits the file and your host rebuilds the site automatically.
+- **Drafts & reviews** — editorial workflow lets you save drafts and publish when ready.
+
+### Setup (one-time)
+
+1. **Create a GitHub OAuth App**
+   - Go to **GitHub Settings → Developer settings → OAuth Apps → New OAuth App**
+   - **Application name**: anything (e.g. "Portfolio CMS")
+   - **Homepage URL**: your site URL (e.g. `https://eleventy-portfolio-forever.vercel.app`)
+   - **Authorization callback URL**: `https://api.netlify.com/auth/done`
+   - Click **Register application**
+   - Copy the **Client ID**
+
+2. **Authorize with Netlify's OAuth gateway**
+   - Visit `https://api.netlify.com/auth/done?provider=github&site_id=your-client-id`
+   - Or simply go to `yoursite.com/admin` and click "Login with GitHub" — the OAuth flow will guide you through it.
+
+> **Note:** You do not need a Netlify account or Netlify hosting. The `api.netlify.com` endpoint is a free public OAuth gateway that Decap CMS uses to authenticate with GitHub.
+
+### Using the CMS
+
+- Navigate to `yoursite.com/admin`
+- Log in with GitHub
+- Create or edit blog posts and pages
+- Save drafts or publish — changes are committed directly to the repo
+- Your host (Vercel/Netlify) will auto-deploy on every commit
 
 ---
 

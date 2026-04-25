@@ -1,0 +1,83 @@
+backend:
+  name: github
+  repo: stussysenik/eleventy-portfolio-forever
+  branch: master
+  # Custom OAuth proxy hosted on this site's domain (no Netlify required)
+  base_url: https://eleventy-portfolio-forever.vercel.app
+  auth_endpoint: api/auth
+
+# ═══════════════════════════════════════════════
+# CLOUDINARY SETUP
+# ═══════════════════════════════════════════════
+# 1. Sign up at https://cloudinary.com (free, no credit card)
+# 2. Open your dashboard (https://console.cloudinary.com)
+# 3. Copy your "Cloud name" and "API Key"
+# 4. Replace the placeholders below with your real values
+# 5. Commit and deploy — uploads will go to Cloudinary instead of the repo
+#
+# NOTE: The API Key here is PUBLIC (safe to commit). The API Secret stays
+# in your Cloudinary dashboard and is never needed for Decap CMS uploads.
+# ═══════════════════════════════════════════════
+media_library:
+  name: cloudinary
+  config:
+    cloud_name: YOUR_CLOUD_NAME_HERE
+    api_key: YOUR_API_KEY_HERE
+
+# Fallback: if Cloudinary is not configured, files are committed to the repo
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+# Enable editorial workflow for drafts & reviews
+publish_mode: editorial_workflow
+
+# Site URL (used in CMS preview links)
+site_url: https://eleventy-portfolio-forever.vercel.app
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "blog"
+    create: true
+    slug: "{{slug}}/index"
+    extension: md
+    format: frontmatter
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "About"
+        name: "about"
+        file: "about.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Contact"
+        name: "contact"
+        file: "contact.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Works"
+        name: "works"
+        file: "works.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+      - label: "Blog Index"
+        name: "blog-index"
+        file: "blog.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }

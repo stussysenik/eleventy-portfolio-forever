@@ -6,12 +6,14 @@
   <title>{% if title %}{{ title }} — {% endif %}{{ profile.siteConfig.title }}</title>
   <meta name="description" content="{{ profile.profile.shortBio }}">
   <link rel="stylesheet" href="/assets/style.css">
-  <script>
+    <script>
     /* Prevent FOUC — apply saved preferences before first paint */
     (function() {
       const savedTheme = localStorage.getItem('theme');
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
         document.documentElement.setAttribute('data-theme', 'light');
       }
       const savedFont = localStorage.getItem('font') || 'inter';
