@@ -25,6 +25,26 @@ export default function(eleventyConfig) {
     return `${year}.${month}`;
   });
 
+  // Extract YouTube video ID from URL
+  eleventyConfig.addFilter("youtubeId", (url) => {
+    if (!url) return null;
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]+)/);
+    return match ? match[1] : null;
+  });
+
+  // Extract Vimeo video ID from URL
+  eleventyConfig.addFilter("vimeoId", (url) => {
+    if (!url) return null;
+    const match = url.match(/vimeo\.com\/(\d+)/);
+    return match ? match[1] : null;
+  });
+
+  // Check if URL is external video
+  eleventyConfig.addFilter("isExternalVideo", (url) => {
+    if (!url) return false;
+    return url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com') || url.includes('mux.com');
+  });
+
   // Draft support: skip files with draft: true in front matter
   eleventyConfig.addGlobalData("eleventyComputed", {
     permalink: (data) => {

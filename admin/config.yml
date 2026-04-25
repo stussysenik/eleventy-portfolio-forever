@@ -1,3 +1,9 @@
+# When `local_backend: true` is present, Decap CMS will use the local git
+# backend when running via `bun run cms:local` (npx decap-server).
+# This bypasses GitHub OAuth entirely — edits write directly to your filesystem.
+# Remove or set to false for production (GitHub OAuth).
+local_backend: true
+
 backend:
   name: github
   repo: stussysenik/eleventy-portfolio-forever
@@ -34,6 +40,10 @@ publish_mode: editorial_workflow
 # Site URL (used in CMS preview links)
 site_url: https://eleventy-portfolio-forever.vercel.app
 
+# ═══════════════════════════════════════════════
+# COLLECTIONS
+# ═══════════════════════════════════════════════
+
 collections:
   - name: "blog"
     label: "Blog"
@@ -43,12 +53,84 @@ collections:
     extension: md
     format: frontmatter
     sortable_fields: ["date", "title"]
+    
+    # Preview path for editorial workflow
+    preview_path: "blog/{{slug}}/"
+    
     fields:
       - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
+      
       - { label: "Title", name: "title", widget: "string" }
+      
+      - label: "Page Layout"
+        name: "layout_style"
+        widget: "select"
+        default: "standard"
+        options:
+          - { label: "Standard (text-focused)", value: "standard" }
+          - { label: "Wide (full-width images)", value: "wide" }
+          - { label: "Split (text + sidebar)", value: "split" }
+          - { label: "Gallery (image grid)", value: "gallery" }
+        required: false
+      
       - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      
       - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+      
+      - label: "Featured Image"
+        name: "featured_image"
+        widget: "image"
+        required: false
+        hint: "Hero image at top of post"
+        media_library:
+          name: cloudinary
+          config:
+            cloud_name: YOUR_CLOUD_NAME_HERE
+            api_key: YOUR_API_KEY_HERE
+      
+      - label: "Featured Video"
+        name: "featured_video"
+        widget: "file"
+        required: false
+        hint: "Upload video or paste external URL below"
+        media_library:
+          name: cloudinary
+          config:
+            cloud_name: YOUR_CLOUD_NAME_HERE
+            api_key: YOUR_API_KEY_HERE
+      
+      - label: "External Video URL"
+        name: "video_url"
+        widget: "string"
+        required: false
+        hint: "YouTube, Vimeo, or Mux URL (overrides featured video)"
+      
+      - label: "Image Gallery"
+        name: "gallery"
+        widget: "list"
+        required: false
+        hint: "Add multiple images to display in a grid"
+        fields:
+          - label: "Image"
+            name: "image"
+            widget: "image"
+            media_library:
+              name: cloudinary
+              config:
+                cloud_name: YOUR_CLOUD_NAME_HERE
+                api_key: YOUR_API_KEY_HERE
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+      
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        required: false
+        hint: "Comma-separated tags for categorization"
+      
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+        hint: "Main content. Use Markdown formatting."
 
   - name: "pages"
     label: "Pages"
@@ -59,7 +141,17 @@ collections:
         fields:
           - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
           - { label: "Title", name: "title", widget: "string" }
+          - label: "Profile Image"
+            name: "profile_image"
+            widget: "image"
+            required: false
+            media_library:
+              name: cloudinary
+              config:
+                cloud_name: YOUR_CLOUD_NAME_HERE
+                api_key: YOUR_API_KEY_HERE
           - { label: "Body", name: "body", widget: "markdown" }
+      
       - label: "Contact"
         name: "contact"
         file: "contact.md"
@@ -67,6 +159,7 @@ collections:
           - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+      
       - label: "Works"
         name: "works"
         file: "works.md"
@@ -74,6 +167,7 @@ collections:
           - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+      
       - label: "Blog Index"
         name: "blog-index"
         file: "blog.md"

@@ -5,8 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Content Manager</title>
+    <script>
+      // Feature flag: detect local mode
+      // When running via `bun run cms:local`, Decap uses the local git backend
+      // bypassing GitHub OAuth entirely. This is detected automatically by the
+      // Decap client when it sees `local_backend: true` in config.yml.
+      window.CMS_MANUAL_INIT = true;
+    </script>
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.6.0/dist/decap-cms.js"></script>
+    <script>
+      // Initialize CMS after script loads
+      window.addEventListener('load', function() {
+        if (window.DecapCMS) {
+          window.DecapCMS.init();
+        } else if (window.CMS) {
+          window.CMS.init();
+        }
+      });
+    </script>
   </body>
 </html>

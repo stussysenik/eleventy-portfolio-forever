@@ -12,9 +12,14 @@
     "new:post": "bun scripts/new-post.ts",
     "new:work": "bun scripts/new-work.ts",
     "new:page": "bun scripts/new-page.ts",
-    "check": "bun scripts/check-links.ts"
+    "check": "bun scripts/check-links.ts",
+    "cms:local": "npx decap-server",
+    "dev:cms": "concurrently \"bun run dev\" \"bun run cms:local\""
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.5"
+  },
+  "devDependencies": {
+    "decap-server": "^3.6.2"
   }
 }
