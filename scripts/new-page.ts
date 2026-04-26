@@ -26,11 +26,11 @@ if (existsSync(filePath)) {
 }
 
 const content = `---
-layout: base.njk
+layout: page.njk
 title: ${title}
+nav: true
+navOrder: 5
 ---
-
-# ${title}
 
 Write your content here.
 `;
@@ -38,4 +38,4 @@ Write your content here.
 writeFileSync(filePath, content);
 console.log(`✅ Created ${filePath}`);
 console.log(`   URL: /${slug}/`);
-console.log(`   Add <a href=\"/${slug}/\">${title}</a> to the nav in _includes/layouts/base.njk`);
+console.log(`   Navbar: included automatically via title + nav: true`);

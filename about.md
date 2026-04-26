@@ -1,9 +1,9 @@
 ---
-layout: base.njk
+layout: page.njk
 title: About
+nav: true
+navOrder: 2
 ---
-
-# About
 
 {{ profile.profile.longBio }}
 

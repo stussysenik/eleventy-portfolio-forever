@@ -110,11 +110,11 @@ The dev server runs on `http://localhost:3000` by default.
 ├── _includes/layouts/
 │   └── base.njk               # Base layout — nav, footer, theme/font switchers
 │
-├── index.njk                  # Homepage
-├── works.md                   # Works index page
-├── about.md                   # About page
-├── blog.md                    # Blog listing
-├── contact.md                 # Contact page
+├── index.njk                  # Homepage only
+├── works.md                   # Standalone page, auto-added to nav
+├── about.md                   # Standalone page, auto-added to nav
+├── blog.md                    # Standalone page, auto-added to nav
+├── contact.md                 # Standalone page, auto-added to nav
 ├── blog/
 │   └── hello-world.md         # Blog post
 │
@@ -153,7 +153,32 @@ Appends a new entry to `_data/works.js`. Appears on the homepage and works page 
 bun run new:page "Page Title"
 ```
 
-Creates a new top-level `.md` page. Add a link to the nav in `_includes/layouts/base.njk`.
+Creates a new top-level `.md` page and adds it to the navbar automatically.
+
+### How pages map to URLs
+
+- `index.njk` is the homepage and renders `/`.
+- A top-level Markdown file like `about.md` renders `/about/`.
+- A folder page like `blog/hello-world/index.md` renders `/blog/hello-world/`.
+
+### How the navbar works
+
+- The navbar is generated from any page with `nav: true` in front matter.
+- The navbar label comes from `title`.
+- Use `navOrder` to control the left-to-right order.
+- If a page should exist but stay out of the navbar, remove `nav: true`.
+- Visible page `title` values must be unique or Eleventy will fail with a page-validation error.
+
+Example:
+
+```md
+---
+layout: base.njk
+title: Services
+nav: true
+navOrder: 5
+---
+```
 
 ### Edit existing data
 

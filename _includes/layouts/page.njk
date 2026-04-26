@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+
+{% if title %}
+  <header class="page-header" style="margin-bottom: var(--space-xl);">
+    <h1>{{ title }}</h1>
+  </header>
+{% endif %}
+
+{{ content | safe }}

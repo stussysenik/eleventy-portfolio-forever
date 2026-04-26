@@ -1,8 +1,8 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Contact
+nav: true
+navOrder: 4
 ---
-
-# Contact
 
 Write your content here.

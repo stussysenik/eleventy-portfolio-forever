@@ -1,9 +1,9 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Blog
+nav: true
+navOrder: 3
 ---
-
-# Blog
 
 Writing about creative technology, design engineering, and the craft of building things.
 

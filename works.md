@@ -1,9 +1,9 @@
 ---
-layout: base.njk
+layout: page.njk
 title: Works
+nav: true
+navOrder: 1
 ---
-
-# Selected Works
 
 A chronological index of projects. See the [homepage](/) for the full presentation.
 

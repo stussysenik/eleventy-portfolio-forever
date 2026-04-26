@@ -6,18 +6,36 @@
   <title>{% if title %}{{ title }} — {% endif %}{{ profile.siteConfig.title }}</title>
   <meta name="description" content="{{ profile.profile.shortBio }}">
   <link rel="stylesheet" href="/assets/style.css">
-    <script>
+  <script>
     /* Prevent FOUC — apply saved preferences before first paint */
     (function() {
-      const savedTheme = localStorage.getItem('theme');
+      const root = document.documentElement;
+      const isLocalDev = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.removeAttribute('data-theme');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
+      let theme = 'light';
+
+      if (!isLocalDev) {
+        theme = prefersDark ? 'dark' : 'light';
       }
-      const savedFont = localStorage.getItem('font') || 'inter';
-      document.documentElement.setAttribute('data-font', savedFont);
+
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (!isLocalDev && (savedTheme === 'light' || savedTheme === 'dark')) {
+          theme = savedTheme;
+        }
+      } catch (_) {
+        // Ignore storage errors and fall back to system preference.
+      }
+
+      root.setAttribute('data-theme', theme);
+
+      let savedFont = 'inter';
+      try {
+        savedFont = localStorage.getItem('font') || 'inter';
+      } catch (_) {
+        // Ignore storage errors and keep default font.
+      }
+      root.setAttribute('data-font', savedFont);
     })();
   </script>
 </head>
@@ -29,10 +47,9 @@
         <div class="cluster cluster-m">
           <a href="/" style="font-weight:600; color:var(--text);">Stüssy Senik</a>
           <span style="color:var(--text-muted);">/</span>
-          <a href="/works/">Works</a>
-          <a href="/about/">About</a>
-          <a href="/blog/">Blog</a>
-          <a href="/contact/">Contact</a>
+          {% for navPage in collections.navPages %}
+            <a href="{{ navPage.url }}"{% if page.url == navPage.url %} aria-current="page"{% endif %}>{{ navPage.data.title }}</a>
+          {% endfor %}
         </div>
         <div class="cluster cluster-m" style="gap:var(--space-xs);">
           <!-- Font Switcher -->
@@ -65,6 +82,7 @@
   <main class="site-main">
     <div class="center-wide box-m">
       {{ content | safe }}
+      {% include "blocks.njk" %}
     </div>
   </main>
 
@@ -83,19 +101,30 @@
       const btn = document.getElementById('theme-toggle');
       const icon = document.getElementById('theme-icon');
       const root = document.documentElement;
-      function updateIcon() {
-        icon.textContent = root.getAttribute('data-theme') === 'light' ? '◑' : '◐';
+      const isLocalDev = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+
+      function getTheme() {
+        return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       }
+
+      function setTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (!isLocalDev) {
+          try {
+            localStorage.setItem('theme', theme);
+          } catch (_) {
+            // Ignore storage errors and keep the theme for this page view.
+          }
+        }
+      }
+
+      function updateIcon() {
+        icon.textContent = getTheme() === 'light' ? '◑' : '◐';
+      }
+
       updateIcon();
       btn.addEventListener('click', function() {
-        const isLight = root.getAttribute('data-theme') === 'light';
-        if (isLight) {
-          root.removeAttribute('data-theme');
-          localStorage.setItem('theme', 'dark');
-        } else {
-          root.setAttribute('data-theme', 'light');
-          localStorage.setItem('theme', 'light');
-        }
+        setTheme(getTheme() === 'light' ? 'dark' : 'light');
         updateIcon();
       });
     })();
@@ -104,12 +133,21 @@
     (function() {
       const select = document.getElementById('font-switcher');
       const root = document.documentElement;
-      const saved = localStorage.getItem('font') || 'inter';
+      let saved = 'inter';
+      try {
+        saved = localStorage.getItem('font') || 'inter';
+      } catch (_) {
+        // Ignore storage errors and keep default font.
+      }
       select.value = saved;
       select.addEventListener('change', function() {
         const font = select.value;
         root.setAttribute('data-font', font);
-        localStorage.setItem('font', font);
+        try {
+          localStorage.setItem('font', font);
+        } catch (_) {
+          // Ignore storage errors and keep the font for this page view.
+        }
       });
     })();
   </script>
