@@ -70,6 +70,7 @@ function validatePageFrontMatter(rootDir) {
   const errors = [];
   const navTitleOwners = new Map();
   const files = listTemplateFiles(rootDir);
+  const navLayouts = new Set(["page.njk", "blog-index.njk", "works-index.njk"]);
 
   for (const relativePath of files) {
     const sourcePath = relativePath;
@@ -81,6 +82,40 @@ function validatePageFrontMatter(rootDir) {
     }
 
     const { title, nav, navOrder, navTitle } = data;
+    const layout = data.layout;
+
+    if (relativePath.startsWith("blog/") && relativePath.endsWith(".md") && layout !== "post.njk") {
+      errors.push(
+        [
+          `${sourcePath}`,
+          `  input: layout = ${JSON.stringify(layout)}`,
+          `  error: blog entries must use post.njk`,
+          `  fix: set layout: post.njk`,
+        ].join("\n"),
+      );
+    }
+
+    if (relativePath === "blog.md" && layout !== "blog-index.njk") {
+      errors.push(
+        [
+          `${sourcePath}`,
+          `  input: layout = ${JSON.stringify(layout)}`,
+          `  error: the blog index must use blog-index.njk`,
+          `  fix: set layout: blog-index.njk`,
+        ].join("\n"),
+      );
+    }
+
+    if (relativePath === "works.md" && layout !== "works-index.njk") {
+      errors.push(
+        [
+          `${sourcePath}`,
+          `  input: layout = ${JSON.stringify(layout)}`,
+          `  error: the works index must use works-index.njk`,
+          `  fix: set layout: works-index.njk`,
+        ].join("\n"),
+      );
+    }
 
     if (navTitle !== undefined) {
       errors.push(
@@ -100,6 +135,17 @@ function validatePageFrontMatter(rootDir) {
           `  input: nav = true`,
           `  error: nav pages require title`,
           `  fix: add title: Page Name`,
+        ].join("\n"),
+      );
+    }
+
+    if (nav === true && layout && !navLayouts.has(layout)) {
+      errors.push(
+        [
+          `${sourcePath}`,
+          `  input: layout = ${JSON.stringify(layout)}`,
+          `  error: nav pages must use a page-compatible layout`,
+          `  fix: use one of page.njk, blog-index.njk, or works-index.njk`,
         ].join("\n"),
       );
     }
@@ -148,10 +194,11 @@ function validatePageFrontMatter(rootDir) {
         "  title     -> page/browser title and navbar label",
         "  nav       -> include page in navbar",
         "  navOrder  -> navbar position",
+        "  layout    -> page type contract",
         "",
         "Valid navbar page:",
         "  ---",
-        "  layout: base.njk",
+        "  layout: page.njk",
         "  title: Test",
         "  nav: true",
         "  navOrder: 5",
@@ -159,7 +206,7 @@ function validatePageFrontMatter(rootDir) {
         "",
         "Hidden page:",
         "  ---",
-        "  layout: base.njk",
+        "  layout: page.njk",
         "  title: Test",
         "  ---",
         "",

@@ -32,12 +32,10 @@ if (existsSync(filePath)) {
 mkdirSync(dir, { recursive: true });
 
 const content = `---
-layout: base.njk
+layout: post.njk
 title: ${title}
 date: ${today}
 ${isDraft ? "draft: true\n" : ""}---
-
-# ${title}
 
 Write your post here. Markdown is fully supported.
 

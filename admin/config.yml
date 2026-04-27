@@ -1,8 +1,9 @@
-# When `local_backend: true` is present, Decap CMS will use the local git
+# When `local_backend` is present, Decap CMS will use the local git
 # backend when running via `bun run cms:local` (npx decap-server).
 # This bypasses GitHub OAuth entirely — edits write directly to your filesystem.
-# Remove or set to false for production (GitHub OAuth).
-local_backend: true
+# Remove for production (GitHub OAuth).
+local_backend:
+  url: http://localhost:8081/api/v1
 
 backend:
   name: github
@@ -13,24 +14,19 @@ backend:
   auth_endpoint: api/auth
 
 # ═══════════════════════════════════════════════
-# CLOUDINARY SETUP
+# MEDIA LIBRARY
 # ═══════════════════════════════════════════════
-# 1. Sign up at https://cloudinary.com (free, no credit card)
-# 2. Open your dashboard (https://console.cloudinary.com)
-# 3. Copy your "Cloud name" and "API Key"
-# 4. Replace the placeholders below with your real values
-# 5. Commit and deploy — uploads will go to Cloudinary instead of the repo
+# Files uploaded via the CMS are committed to the repo at assets/uploads/.
+# For production, uncomment the block below and fill in your Cloudinary
+# credentials for CDN delivery with automatic optimization.
 #
-# NOTE: The API Key here is PUBLIC (safe to commit). The API Secret stays
-# in your Cloudinary dashboard and is never needed for Decap CMS uploads.
-# ═══════════════════════════════════════════════
-media_library:
-  name: cloudinary
-  config:
-    cloud_name: YOUR_CLOUD_NAME_HERE
-    api_key: YOUR_API_KEY_HERE
+# media_library:
+#   name: cloudinary
+#   config:
+#     cloud_name: YOUR_CLOUD_NAME_HERE
+#     api_key: YOUR_API_KEY_HERE
 
-# Fallback: if Cloudinary is not configured, files are committed to the repo
+# Repo-based media storage (default)
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
 
@@ -46,22 +42,24 @@ site_url: https://eleventy-portfolio-forever.vercel.app
 
 collections:
   - name: "blog"
-    label: "Blog"
+    label: "Blog Posts"
     folder: "blog"
     create: true
     slug: "{{slug}}/index"
     extension: md
     format: frontmatter
     sortable_fields: ["date", "title"]
-    
-    # Preview path for editorial workflow
     preview_path: "blog/{{slug}}/"
-    
     fields:
-      - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
-      
-      - { label: "Title", name: "title", widget: "string" }
-      
+      - { label: "Layout", name: "layout", widget: "hidden", default: "post.njk" }
+      - { label: "Title", name: "title", widget: "string", hint: "Used for the post heading, browser title, and post listing." }
+      - label: "Publish Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        required: false
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
       - label: "Page Layout"
         name: "layout_style"
         widget: "select"
@@ -72,106 +70,176 @@ collections:
           - { label: "Split (text + sidebar)", value: "split" }
           - { label: "Gallery (image grid)", value: "gallery" }
         required: false
-      
-      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
-      
-      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false }
-      
       - label: "Featured Image"
         name: "featured_image"
         widget: "image"
         required: false
-        hint: "Hero image at top of post"
-        media_library:
-          name: cloudinary
-          config:
-            cloud_name: YOUR_CLOUD_NAME_HERE
-            api_key: YOUR_API_KEY_HERE
-      
+        hint: "Hero image at the top of the post."
       - label: "Featured Video"
         name: "featured_video"
         widget: "file"
         required: false
-        hint: "Upload video or paste external URL below"
-        media_library:
-          name: cloudinary
-          config:
-            cloud_name: YOUR_CLOUD_NAME_HERE
-            api_key: YOUR_API_KEY_HERE
-      
+        hint: "Upload a video file for the post header."
       - label: "External Video URL"
         name: "video_url"
         widget: "string"
         required: false
-        hint: "YouTube, Vimeo, or Mux URL (overrides featured video)"
-      
+        hint: "YouTube, Vimeo, or Mux URL. Overrides uploaded featured video."
       - label: "Image Gallery"
         name: "gallery"
         widget: "list"
         required: false
-        hint: "Add multiple images to display in a grid"
+        hint: "Optional gallery that renders after the post body."
         fields:
-          - label: "Image"
-            name: "image"
-            widget: "image"
-            media_library:
-              name: cloudinary
-              config:
-                cloud_name: YOUR_CLOUD_NAME_HERE
-                api_key: YOUR_API_KEY_HERE
+          - { label: "Image", name: "image", widget: "image" }
           - { label: "Caption", name: "caption", widget: "string", required: false }
-      
       - label: "Tags"
         name: "tags"
         widget: "list"
         required: false
-        hint: "Comma-separated tags for categorization"
-      
+        hint: "Optional tags shown under the post title."
       - label: "Body"
         name: "body"
         widget: "markdown"
-        hint: "Main content. Use Markdown formatting."
+        required: false
+        hint: "Main post content. The title is rendered automatically."
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        required: false
+        hint: "Optional visual sections that render after the main markdown body."
+        summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
+        types: &content_block_types
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            summary: "Hero: {{fields.heading}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Hero" }
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "text", required: false }
+              - { label: "Background Image", name: "image", widget: "image", required: false }
+              - { label: "Image Alt Text", name: "alt", widget: "string", required: false }
+          - label: "Text"
+            name: "text"
+            widget: "object"
+            summary: "Text: {{fields.body | truncate(40)}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Text" }
+              - { label: "Body", name: "body", widget: "markdown" }
+          - label: "Image"
+            name: "image_block"
+            widget: "object"
+            summary: "Image: {{fields.caption | default('No caption')}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Image" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+              - { label: "Alt Text", name: "alt", widget: "string", required: false }
+          - label: "Video"
+            name: "video_block"
+            widget: "object"
+            summary: "Video: {{fields.url}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Video" }
+              - { label: "Video URL", name: "url", widget: "string", hint: "YouTube, Vimeo, or direct video URL" }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "Gallery"
+            name: "gallery_block"
+            widget: "object"
+            summary: "Gallery: {{fields.images | size}} image(s)"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Gallery" }
+              - label: "Images"
+                name: "images"
+                widget: "list"
+                summary: "{{fields.caption | default('Image')}}"
+                fields:
+                  - { label: "Image", name: "image", widget: "image" }
+                  - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "Code"
+            name: "code_block"
+            widget: "object"
+            summary: "Code: {{fields.language}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Code" }
+              - { label: "Language", name: "language", widget: "select", options: ["html", "css", "javascript", "python", "bash", "json", "yaml", "markdown", "plaintext"] }
+              - { label: "Code", name: "code", widget: "text", hint: "Paste your code snippet here" }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "Embed"
+            name: "embed_block"
+            widget: "object"
+            summary: "Embed: {{fields.url | truncate(30)}}"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Embed" }
+              - { label: "URL", name: "url", widget: "string", hint: "YouTube embed, CodePen, Figma, etc." }
+              - { label: "Caption", name: "caption", widget: "string", required: false }
+          - label: "Divider"
+            name: "divider"
+            widget: "object"
+            summary: "━━━ Divider"
+            fields:
+              - { label: "Type Label", name: "type_label", widget: "hidden", default: "Divider" }
+
+  - name: "site_pages"
+    label: "Site Pages"
+    files:
+      - label: "Works Index"
+        name: "works_index"
+        file: "works.md"
+        fields: &nav_page_fields
+          - { label: "Layout", name: "layout", widget: "hidden", default: "works-index.njk" }
+          - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
+          - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
+          - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
+          - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Introductory text shown above the auto-generated list." }
+          - label: "Content Blocks"
+            name: "blocks"
+            widget: "list"
+            required: false
+            hint: "Optional visual sections rendered after the page content."
+            summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
+            types: *content_block_types
+      - label: "Blog Index"
+        name: "blog_index"
+        file: "blog.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden", default: "blog-index.njk" }
+          - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
+          - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
+          - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
+          - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Introductory text shown above the auto-generated post list." }
+          - label: "Content Blocks"
+            name: "blocks"
+            widget: "list"
+            required: false
+            hint: "Optional visual sections rendered after the page content."
+            summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
+            types: *content_block_types
 
   - name: "pages"
     label: "Pages"
-    files:
-      - label: "About"
-        name: "about"
-        file: "about.md"
-        fields:
-          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
-          - { label: "Title", name: "title", widget: "string" }
-          - label: "Profile Image"
-            name: "profile_image"
-            widget: "image"
-            required: false
-            media_library:
-              name: cloudinary
-              config:
-                cloud_name: YOUR_CLOUD_NAME_HERE
-                api_key: YOUR_API_KEY_HERE
-          - { label: "Body", name: "body", widget: "markdown" }
-      
-      - label: "Contact"
-        name: "contact"
-        file: "contact.md"
-        fields:
-          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Body", name: "body", widget: "markdown" }
-      
-      - label: "Works"
-        name: "works"
-        file: "works.md"
-        fields:
-          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Body", name: "body", widget: "markdown" }
-      
-      - label: "Blog Index"
-        name: "blog-index"
-        file: "blog.md"
-        fields:
-          - { label: "Layout", name: "layout", widget: "hidden", default: "base.njk" }
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Body", name: "body", widget: "markdown" }
+    folder: "."
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    preview_path: "{{slug}}/"
+    sortable_fields: ["title", "navOrder"]
+    summary: "{{title}}"
+    filter:
+      field: "layout"
+      value: "page.njk"
+    fields:
+      - { label: "Layout", name: "layout", widget: "hidden", default: "page.njk" }
+      - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
+      - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
+      - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
+      - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Main page content. The title is rendered automatically." }
+      - label: "Content Blocks"
+        name: "blocks"
+        widget: "list"
+        required: false
+        hint: "Optional visual sections rendered after the main markdown body."
+        summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
+        types: *content_block_types

@@ -14,12 +14,16 @@
     "new:page": "bun scripts/new-page.ts",
     "check": "bun scripts/check-links.ts",
     "cms:local": "npx decap-server",
-    "dev:cms": "concurrently \"bun run dev\" \"bun run cms:local\""
+    "dev:cms": "concurrently \"bun run dev\" \"bun run cms:local\"",
+    "test": "bunx playwright test --project=chromium",
+    "test:ui": "bunx playwright test --ui"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "concurrently": "^9.2.1",
     "decap-server": "^3.6.2"
   }
 }

@@ -88,6 +88,9 @@ layout: base.njk
   {{ content | safe }}
 </div>
 
+{# Content Blocks (visual section builder) #}
+{% include "blocks.njk" %}
+
 {# Image Gallery #}
 {% if gallery and gallery.length > 0 %}
   <section class="post-gallery" style="margin-top: var(--space-2xl);">

@@ -108,7 +108,11 @@ The dev server runs on `http://localhost:3000` by default.
 │   └── gallery.js             # Gallery items
 │
 ├── _includes/layouts/
-│   └── base.njk               # Base layout — nav, footer, theme/font switchers
+│   ├── base.njk               # Base chrome — nav, footer, theme/font switchers
+│   ├── page.njk               # Generic standalone page layout
+│   ├── blog-index.njk         # Blog landing page with auto post list
+│   ├── works-index.njk        # Works landing page with auto work list
+│   └── post.njk               # Blog post layout
 │
 ├── index.njk                  # Homepage only
 ├── works.md                   # Standalone page, auto-added to nav
@@ -173,12 +177,18 @@ Example:
 
 ```md
 ---
-layout: base.njk
+layout: page.njk
 title: Services
 nav: true
 navOrder: 5
 ---
 ```
+
+### Editing from `/admin`
+
+- Generic standalone pages use `layout: page.njk` and can be created directly in Decap CMS.
+- `works.md` and `blog.md` are special index pages with dedicated layouts, so editors only change intro content in `/admin` and never touch the listing loops.
+- Blog posts use `layout: post.njk` and are fully editable in Decap CMS.
 
 ### Edit existing data
 
