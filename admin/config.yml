@@ -205,23 +205,47 @@ collections:
         summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
         types: *content_block_types
 
-  - name: "navigation"
-    label: "Navbar Order"
-    files:
-      - label: "Drag Pages Into Navbar Order"
-        name: "navbar_order"
-        file: "_data/navigation.json"
+  - name: "works_data"
+    label: "Works Data"
+    file: "_data/works.js"
+    format: "json" # Decap doesn't natively handle JS exports well, but we can try to bridge it or explain the limit.
+    fields:
+      - label: "Works List"
+        name: "works"
+        widget: "list"
         fields:
-          - label: "Visible Navbar Pages"
-            name: "navbarPageOrder"
+          - { label: "Year", name: "year", widget: "number" }
+          - { label: "Month", name: "month", widget: "number", required: false }
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Category", name: "category", widget: "string" }
+          - label: "Links"
+            name: "links"
             widget: "list"
-            hint: "Step 2 of 2. Create the page first in 'Pages to Show in Navbar', then drag it here. Top item = 1st link in the navbar. No page file stores an order number anymore. If you rename a page file, the old entry is ignored until you drag the renamed page back here."
-            summary: "{{fields.page}}"
+            required: false
             fields:
-              - label: "Page Slug"
-                name: "page"
-                widget: "relation"
-                collection: "pages"
-                search_fields: ["title"]
-                display_fields: ["title"]
-                value_field: "{{slug}}"
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - { label: "Narration", name: "narration", widget: "text", required: false }
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Profile"
+        name: "profile"
+        file: "_data/profile.js"
+        fields:
+          - label: "Name"
+            name: "name"
+            widget: "string"
+          - label: "Short Bio"
+            name: "shortBio"
+            widget: "text"
+          - label: "Location"
+            name: "location"
+            widget: "string"
+          - label: "Available for Work"
+            name: "available"
+            widget: "boolean"
+          - label: "Email"
+            name: "email"
+            widget: "string"

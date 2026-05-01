@@ -3,19 +3,19 @@ layout: base.njk
 ---
 
 <!-- Hero -->
-<div class="stack stack-xl" style="margin-bottom:var(--space-2xl);">
+<div class="page-hero stack stack-xl">
   <div class="stack stack-xs">
     <h1>{{ profile.profile.name }}</h1>
-    <p class="text-secondary" style="font-size:var(--text-md); font-weight:500;">
+    <p class="hero-tagline">
       {{ profile.profile.taglines[0].text }}
     </p>
   </div>
 
-  <p class="text-secondary" style="max-width:var(--measure-narrow); line-height:1.7;">
+  <p class="hero-bio">
     {{ profile.profile.shortBio }}
   </p>
 
-  <p class="font-mono text-muted" style="font-size:var(--text-xs);">
+  <p class="hero-meta">
     {{ profile.profile.location }}
     {% if profile.profile.available %}
       <span class="badge" style="margin-left:var(--space-xs);">· Available for work</span>
@@ -24,45 +24,19 @@ layout: base.njk
 </div>
 
 <!-- Works -->
-<section class="stack stack-xl" id="works" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="works">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Works</h2>
     <span class="section-count">{{ works.works.length }}</span>
   </div>
 
-  <ul class="entry-list">
-    {% for entry in works.works %}
-    <li class="entry">
-      <span class="entry-date">
-        {%- if entry.month -%}
-          {{ entry.year }}.{{ entry.month | padStart(2, '0') }}
-        {%- else -%}
-          {{ entry.year }}
-        {%- endif -%}
-      </span>
-      <span class="entry-title">{{ entry.title }}</span>
-      {% if entry.category %}
-        <span class="entry-meta">{{ entry.category }}</span>
-      {% endif %}
-      {% if entry.tools %}
-        <span class="entry-meta">{{ entry.tools | join(", ") }}</span>
-      {% endif %}
-      {% if entry.links %}
-        <span class="entry-links">
-          {% for link in entry.links %}
-            <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-          {% endfor %}
-        </span>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
+  {% entryList works.works %}
 </section>
 
 <!-- Skills -->
 <!--
-<section class="stack stack-xl" id="skills" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="skills">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Skills</h2>
@@ -92,7 +66,7 @@ layout: base.njk
 
 <!-- Tools -->
 <!--
-<section class="stack stack-xl" id="tools" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="tools">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Tools</h2>
@@ -116,7 +90,7 @@ layout: base.njk
 
 <!-- Talks -->
 <!--
-<section class="stack stack-xl" id="talks" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="talks">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Talks</h2>
@@ -149,7 +123,7 @@ layout: base.njk
 
 <!-- Interviews -->
 <!--
-<section class="stack stack-xl" id="interviews" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="interviews">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Interviews</h2>
@@ -182,7 +156,7 @@ layout: base.njk
 
 <!-- Identity / Social -->
 <!--
-<section class="stack stack-xl" id="identity" style="margin-bottom:var(--space-2xl);">
+<section class="page-section stack stack-xl" id="identity">
   <div class="section-header">
     <span class="section-marker">&#9670;</span>
     <h2 class="section-title">Identity</h2>

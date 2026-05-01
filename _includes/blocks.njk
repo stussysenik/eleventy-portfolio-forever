@@ -1,74 +1,72 @@
 {% if blocks and blocks.length > 0 %}
   {% for block in blocks %}
     {% if block.type_label == "Hero" %}
-      <section class="block block--hero" style="margin: var(--space-2xl) 0;">
+      <section class="block block--hero">
         {% if block.image %}
-          <img src="{{ block.image }}" alt="{{ block.alt or block.heading }}" style="width:100%; border-radius: var(--radius-md); margin-bottom: var(--space-m);" loading="lazy">
+          <img src="{{ block.image }}" alt="{{ block.alt or block.heading }}" loading="lazy">
         {% endif %}
-        <h2 style="font-size: var(--text-2xl);">{{ block.heading }}</h2>
-        {% if block.subtitle %}<p style="color: var(--text-muted); font-size: var(--text-lg);">{{ block.subtitle }}</p>{% endif %}
+        <h2>{{ block.heading }}</h2>
+        {% if block.subtitle %}<p>{{ block.subtitle }}</p>{% endif %}
       </section>
 
     {% elif block.type_label == "Text" %}
-      <section class="block block--text" style="margin: var(--space-xl) 0;">
+      <section class="block block--text">
         {{ block.body | safe }}
       </section>
 
     {% elif block.type_label == "Image" %}
-      <figure class="block block--image" style="margin: var(--space-xl) 0;">
-        <img src="{{ block.image }}" alt="{{ block.alt or block.caption or 'Image' }}" style="width:100%; border-radius: var(--radius-md);" loading="lazy">
-        {% if block.caption %}<figcaption style="font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-3xs);">{{ block.caption }}</figcaption>{% endif %}
+      <figure class="block block--image">
+        <img src="{{ block.image }}" alt="{{ block.alt or block.caption or 'Image' }}" loading="lazy">
+        {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
       </figure>
 
     {% elif block.type_label == "Video" %}
       {% set ytId = block.url | youtubeId %}
       {% set vimId = block.url | vimeoId %}
-      <figure class="block block--video" style="margin: var(--space-xl) 0;">
+      <figure class="block block--video">
         {% if ytId %}
-          <div style="position: relative; padding-bottom: 56.25%; border-radius: var(--radius-md); overflow: hidden;">
-            <iframe src="https://www.youtube.com/embed/{{ ytId }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+          <div class="aspect-16-9">
+            <iframe src="https://www.youtube.com/embed/{{ ytId }}" allowfullscreen loading="lazy"></iframe>
           </div>
         {% elif vimId %}
-          <div style="position: relative; padding-bottom: 56.25%; border-radius: var(--radius-md); overflow: hidden;">
-            <iframe src="https://player.vimeo.com/video/{{ vimId }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+          <div class="aspect-16-9">
+            <iframe src="https://player.vimeo.com/video/{{ vimId }}" allowfullscreen loading="lazy"></iframe>
           </div>
         {% else %}
-          <video controls style="width:100%; border-radius: var(--radius-md);" preload="metadata">
+          <video controls preload="metadata">
             <source src="{{ block.url }}">
           </video>
         {% endif %}
-        {% if block.caption %}<figcaption style="font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-3xs);">{{ block.caption }}</figcaption>{% endif %}
+        {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
       </figure>
 
     {% elif block.type_label == "Gallery" %}
-      <section class="block block--gallery" style="margin: var(--space-xl) 0;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--space-s);">
-          {% for item in block.images %}
-            <figure style="margin: 0;">
-              <img src="{{ item.image }}" alt="{{ item.caption or 'Gallery image' }}" style="width:100%; border-radius: var(--radius-md); aspect-ratio: 4/3; object-fit: cover;" loading="lazy">
-              {% if item.caption %}<figcaption style="font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-3xs);">{{ item.caption }}</figcaption>{% endif %}
-            </figure>
-          {% endfor %}
-        </div>
+      <section class="block block--gallery">
+        {% for item in block.images %}
+          <figure>
+            <img src="{{ item.image }}" alt="{{ item.caption or 'Gallery image' }}" loading="lazy">
+            {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endfor %}
       </section>
 
     {% elif block.type_label == "Code" %}
-      <figure class="block block--code" style="margin: var(--space-xl) 0;">
-        {% if block.language %}<div style="font-size: var(--text-xs); color: var(--text-muted); margin-bottom: var(--space-3xs); text-transform: uppercase; letter-spacing: 0.05em;">{{ block.language }}</div>{% endif %}
-        <pre style="background: var(--surface-secondary); padding: var(--space-m); border-radius: var(--radius-md); overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: var(--text-sm); line-height: 1.5;"><code>{{ block.code }}</code></pre>
-        {% if block.caption %}<figcaption style="font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-3xs);">{{ block.caption }}</figcaption>{% endif %}
+      <figure class="block block--code">
+        {% if block.language %}<div class="spec-label">{{ block.language }}</div>{% endif %}
+        <pre><code>{{ block.code }}</code></pre>
+        {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
       </figure>
 
     {% elif block.type_label == "Embed" %}
-      <figure class="block block--embed" style="margin: var(--space-xl) 0;">
-        <div style="position: relative; padding-bottom: 56.25%; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-secondary);">
-          <iframe src="{{ block.url }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
+      <figure class="block block--embed">
+        <div class="aspect-16-9">
+          <iframe src="{{ block.url }}" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe>
         </div>
-        {% if block.caption %}<figcaption style="font-size: var(--text-xs); color: var(--text-muted); text-align: center; margin-top: var(--space-3xs);">{{ block.caption }}</figcaption>{% endif %}
+        {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
       </figure>
 
     {% elif block.type_label == "Divider" %}
-      <hr class="block block--divider" style="margin: var(--space-2xl) 0; border: none; border-top: 1px solid var(--border-color);">
+      <hr class="block block--divider">
 
     {% endif %}
   {% endfor %}

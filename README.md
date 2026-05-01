@@ -158,7 +158,21 @@ Creates `blog/my-post-title/index.md` with front matter. Add `--draft` to hide i
 bun run new:work "Project Name"
 ```
 
-Appends a new entry to `_data/works.js`. Appears on the homepage and works page instantly.
+Appends a new entry to `_data/works.js`. Appears on the homepage and works page instantly. This is the fastest way to "bang out" new projects without dealing with manual boilerplate.
+
+### Layout & Containers
+
+The main content for every page is consistently rendered within this container:
+`document.querySelector("body > div.layout-root > div > main > div")`
+
+This maps to the `.center-wide.box-m` primitive in `base.njk`, ensuring a standardized visual rhythm across the site.
+
+### Styling & Synchronization
+
+To maintain a "Single Source of Truth":
+- Use `{% entryList works.works %}` for the standard list view (matches homepage styling).
+- Use `{% worksTable %}` if you need a detailed tabular view with a dedicated links column.
+- All rendering logic is centralized in `eleventy.config.js` shortcodes.
 
 ### New page
 

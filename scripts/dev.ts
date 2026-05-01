@@ -69,12 +69,43 @@ try {
 
 rmSync("_site", { recursive: true, force: true });
 
+// Start Cloudflare Tunnel
+console.log("\x1b[36m✦ Starting Cloudflare Tunnel...\x1b[0m");
+const tunnel = spawn("cloudflared", ["tunnel", "--url", `http://localhost:${port}`]);
+let tunnelUrlFound = false;
+
+tunnel.on("error", (err) => {
+  console.error("\x1b[31mFailed to start Cloudflare Tunnel:\x1b[0m", err.message);
+});
+
+tunnel.stderr.on("data", (data) => {
+  const line = data.toString();
+  // console.debug("Tunnel output:", line); // Debug: uncomment if needed
+  if (tunnelUrlFound) return;
+  const match = line.match(/https:\/\/[a-z0-9-]+\.trycloudflare\.com/);
+  if (match) {
+    tunnelUrlFound = true;
+    console.log("\n\x1b[36m\x1b[1m┌─────────────────────────────────────────────────────────────────┐\x1b[0m");
+    console.log(`\x1b[36m\x1b[1m│  \x1b[35m\x1b[1m✦\x1b[0m\x1b[36m\x1b[1m CLOUDFLARE TUNNEL: \x1b[0m\x1b[33m\x1b[1m${match[0].padEnd(36)}\x1b[0m \x1b[36m\x1b[1m│\x1b[0m`);
+    console.log("\x1b[36m\x1b[1m└─────────────────────────────────────────────────────────────────┘\x1b[0m\n");
+  }
+});
+
 const child = spawn("bunx", ["@11ty/eleventy", "--serve", "--watch", `--port=${port}`], {
   cwd: process.cwd(),
   stdio: "inherit",
 });
 
+const cleanup = () => {
+  tunnel.kill();
+  child.kill();
+};
+
+process.on("SIGINT", cleanup);
+process.on("SIGTERM", cleanup);
+
 child.on("exit", (code, signal) => {
+  tunnel.kill();
   if (signal) {
     process.kill(process.pid, signal);
     return;

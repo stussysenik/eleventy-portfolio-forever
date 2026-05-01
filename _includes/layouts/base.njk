@@ -40,66 +40,130 @@
   </script>
 </head>
 <body class="page">
+  <div class="layout-root">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="stack stack-m">
+        <a href="/" style="font-weight:600; color:var(--text); font-size:var(--text-md);">Stüssy Senik</a>
+        
+        <nav class="stack stack-l" id="sidebar-nav">
+          {% for category in navigation.categories %}
+            <section class="sidebar-section" aria-expanded="true">
+              <h3 class="sidebar-title">{{ category.label }}</h3>
+              <div class="sidebar-links">
+                {% for pageKey in category.pages %}
+                  {% set navPage = null %}
+                  {% for p in collections.navPages %}
+                    {# Extract filename without extension as key #}
+                    {% set pKey = p.inputPath | replace(".md", "") | replace(".njk", "") | split("/") | last %}
+                    {% if pKey == pageKey %}
+                      {% set navPage = p %}
+                    {% endif %}
+                  {% endfor %}
+                  
+                  {% if navPage %}
+                    <a href="{{ navPage.url }}"{% if page.url == navPage.url %} aria-current="page"{% endif %}>{{ navPage.data.title }}</a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </section>
+          {% endfor %}
+        </nav>
 
-  <header class="site-header">
-    <div class="center-wide box-m">
-      <nav class="cluster cluster-m" style="justify-content:space-between;">
-        <div class="cluster cluster-m">
+        <div class="stack stack-s" style="margin-top:auto; padding-top:var(--space-m); border-top:1px solid var(--border);">
+          <div class="sidebar-links">
+            {% for link in social.socialLinks %}
+              <a href="{{ link.url }}" target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:var(--text-xs);">{{ link.label }}</a>
+            {% endfor %}
+            <a href="mailto:{{ profile.profile.email }}" style="font-family:var(--font-mono); font-size:var(--text-xs); color:var(--accent);">{{ profile.profile.email }}</a>
+          </div>
+
+          <div class="cluster cluster-s" style="gap:var(--space-xs); align-items:center;">
+             <!-- Theme Toggle -->
+            <button class="theme-toggle" aria-label="Toggle theme" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);padding:0;">
+              <span class="theme-icon">◐</span>
+            </button>
+            <!-- Font Switcher -->
+            <select class="font-switcher" aria-label="Choose typeface" style="
+              background: var(--surface);
+              color: var(--text);
+              border: 1px solid var(--border);
+              border-radius: var(--radius-sm);
+              font-family: var(--font-mono);
+              font-size: var(--text-xs);
+              padding: var(--space-3xs) var(--space-xs);
+              cursor: pointer;
+            ">
+              <option value="inter">Inter</option>
+              <option value="rubik">Rubik</option>
+              <option value="graffiti">Graffiti</option>
+              <option value="verdana">Verdana</option>
+              <option value="helvetica">Helvetica</option>
+              <option value="arial">Arial</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="site-content">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="mobile-top-bar">
           <a href="/" style="font-weight:600; color:var(--text);">Stüssy Senik</a>
-          <span style="color:var(--text-muted);">/</span>
+          <div class="cluster cluster-s" style="gap:var(--space-xs);">
+            <button class="theme-toggle" aria-label="Toggle theme" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);padding:0;">
+              <span class="theme-icon">◐</span>
+            </button>
+            <select class="font-switcher" aria-label="Choose typeface" style="
+              background: var(--surface);
+              color: var(--text);
+              border: 1px solid var(--border);
+              border-radius: var(--radius-sm);
+              font-family: var(--font-mono);
+              font-size: var(--text-xs);
+              padding: var(--space-3xs) var(--space-xs);
+              cursor: pointer;
+            ">
+              <option value="inter">Inter</option>
+              <option value="rubik">Rubik</option>
+              <option value="graffiti">Graffiti</option>
+              <option value="verdana">Verdana</option>
+              <option value="helvetica">Helvetica</option>
+              <option value="arial">Arial</option>
+            </select>
+          </div>
+        </div>
+        <nav class="mobile-nav">
           {% for navPage in collections.navPages %}
             <a href="{{ navPage.url }}"{% if page.url == navPage.url %} aria-current="page"{% endif %}>{{ navPage.data.title }}</a>
           {% endfor %}
-        </div>
-        <div class="cluster cluster-m" style="gap:var(--space-xs);">
-          <!-- Font Switcher -->
-          <select id="font-switcher" aria-label="Choose typeface" style="
-            background: var(--surface);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-mono);
-            font-size: var(--text-xs);
-            padding: var(--space-3xs) var(--space-xs);
-            cursor: pointer;
-          ">
-            <option value="inter" style="font-family:'Inter',sans-serif;">Inter</option>
-            <option value="rubik" style="font-family:'Rubik',sans-serif;">Rubik</option>
-            <option value="graffiti" style="font-family:'Rubik Spray Paint',cursive;">Rubik Graffiti</option>
-            <option value="verdana" style="font-family:Verdana,sans-serif;">Verdana</option>
-            <option value="helvetica" style="font-family:'Helvetica Neue',Helvetica,sans-serif;">Helvetica</option>
-            <option value="arial" style="font-family:Arial,sans-serif;">Arial</option>
-          </select>
-          <!-- Theme Toggle -->
-          <button id="theme-toggle" aria-label="Toggle theme" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-family:var(--font-mono);font-size:var(--text-xs);padding:0;">
-            <span id="theme-icon">◐</span>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </header>
+        </nav>
+      </header>
 
-  <main class="site-main">
-    <div class="center-wide box-m">
-      {{ content | safe }}
-      {% include "blocks.njk" %}
-    </div>
-  </main>
+      <main class="site-main">
+        <div class="center-wide box-m">
+          {{ content | safe }}
+          {% include "blocks.njk" %}
+        </div>
+      </main>
 
-  <footer class="site-footer">
-    <div class="center-wide box-m">
-      <div class="cluster" style="justify-content:space-between;">
-        <span>{{ profile.profile.name }} — Edition {{ profile.profile.edition }}</span>
-        <span>{{ profile.profile.createdDate }}</span>
-      </div>
+      <footer class="site-footer">
+        <div class="center-wide box-m">
+          <div class="footer-inner">
+            <span class="footer-text">Made with 💙 in Bedstuy</span>
+            <span class="footer-text">&copy; 2026 Stüssy Senik</span>
+          </div>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <script>
     /* Theme Toggle */
     (function() {
-      const btn = document.getElementById('theme-toggle');
-      const icon = document.getElementById('theme-icon');
+      const btns = document.querySelectorAll('.theme-toggle');
+      const icons = document.querySelectorAll('.theme-icon');
       const root = document.documentElement;
       const isLocalDev = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
 
@@ -112,42 +176,58 @@
         if (!isLocalDev) {
           try {
             localStorage.setItem('theme', theme);
-          } catch (_) {
-            // Ignore storage errors and keep the theme for this page view.
-          }
+          } catch (_) {}
         }
+        updateIcons();
       }
 
-      function updateIcon() {
-        icon.textContent = getTheme() === 'light' ? '◑' : '◐';
+      function updateIcons() {
+        const theme = getTheme();
+        icons.forEach(icon => {
+          icon.textContent = theme === 'light' ? '◑' : '◐';
+        });
       }
 
-      updateIcon();
-      btn.addEventListener('click', function() {
-        setTheme(getTheme() === 'light' ? 'dark' : 'light');
-        updateIcon();
+      updateIcons();
+      btns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          setTheme(getTheme() === 'light' ? 'dark' : 'light');
+        });
       });
     })();
 
     /* Font Switcher */
     (function() {
-      const select = document.getElementById('font-switcher');
+      const selects = document.querySelectorAll('.font-switcher');
       const root = document.documentElement;
       let saved = 'inter';
       try {
         saved = localStorage.getItem('font') || 'inter';
-      } catch (_) {
-        // Ignore storage errors and keep default font.
-      }
-      select.value = saved;
-      select.addEventListener('change', function() {
-        const font = select.value;
-        root.setAttribute('data-font', font);
-        try {
-          localStorage.setItem('font', font);
-        } catch (_) {
-          // Ignore storage errors and keep the font for this page view.
-        }
+      } catch (_) {}
+      
+      selects.forEach(select => {
+        select.value = saved;
+        select.addEventListener('change', function() {
+          const font = select.value;
+          root.setAttribute('data-font', font);
+          // Sync all selects
+          selects.forEach(s => s.value = font);
+          try {
+            localStorage.setItem('font', font);
+          } catch (_) {}
+        });
+      });
+    })();
+
+    /* Sidebar Collapsibles */
+    (function() {
+      const titles = document.querySelectorAll('.sidebar-title');
+      titles.forEach(title => {
+        title.addEventListener('click', () => {
+          const section = title.parentElement;
+          const isExpanded = section.getAttribute('aria-expanded') === 'true';
+          section.setAttribute('aria-expanded', !isExpanded);
+        });
       });
     })();
   </script>

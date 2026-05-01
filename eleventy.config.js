@@ -244,6 +244,18 @@ export default function(eleventyConfig) {
     return String(value).padStart(length, char || "0");
   });
 
+  // Split string into array
+  eleventyConfig.addFilter("split", (str, separator) => {
+    if (typeof str !== 'string') return [];
+    return str.split(separator);
+  });
+
+  // Get last item of array
+  eleventyConfig.addFilter("last", (arr) => {
+    if (!Array.isArray(arr)) return arr;
+    return arr[arr.length - 1];
+  });
+
   // Posts collection: all Markdown files in blog/ (flat or folder-based)
   eleventyConfig.addCollection("posts", function(collectionApi) {
     return collectionApi.getFilteredByGlob("blog/**/*.md");
@@ -316,6 +328,86 @@ export default function(eleventyConfig) {
       const inferredPermalink = inferPagePermalink(data.page?.inputPath, data);
       return inferredPermalink ?? data.permalink;
     },
+  });
+
+  // Entry List Shortcode (for Homepage and Lists)
+  eleventyConfig.addShortcode("entryList", function(entries) {
+    if (!entries || !entries.length) return "";
+
+    const items = entries.map(entry => {
+      const date = entry.month 
+        ? `${entry.year}.${String(entry.month).padStart(2, '0')}`
+        : `${entry.year}`;
+      
+      let meta = "";
+      if (entry.category) meta += `<span class="entry-meta">${entry.category}</span>`;
+      if (entry.tools) meta += `<span class="entry-meta">${entry.tools.join(", ")}</span>`;
+
+      let links = "";
+      if (entry.links && entry.links.length > 0) {
+        links = `<span class="entry-links">` + 
+          entry.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join("") + 
+          `</span>`;
+      }
+
+      // If there's a primary link, make the title clickable
+      const primaryUrl = (entry.links && entry.links.length > 0) ? entry.links[0].url : null;
+      const titleDisplay = primaryUrl 
+        ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="entry-title-link">${entry.title}</a>`
+        : entry.title;
+
+      return `
+        <li class="entry">
+          <span class="entry-date">${date}</span>
+          <div class="entry-content">
+            <span class="entry-title">${titleDisplay}</span>
+            ${meta}
+            ${links}
+          </div>
+        </li>`;
+    }).join("");
+
+    return `<ul class="entry-list">${items}</ul>`;
+  });
+
+  // Works Table Shortcode
+  eleventyConfig.addShortcode("worksTable", function() {
+    const worksData = this.ctx.works?.works || [];
+    if (!worksData.length) return "";
+
+    const rows = worksData.map(entry => {
+      const date = entry.month 
+        ? `${entry.year}.${String(entry.month).padStart(2, '0')}`
+        : `${entry.year}`;
+      
+      let links = "";
+      if (entry.links && entry.links.length > 0) {
+        links = entry.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:var(--text-xs);">${l.label}</a>`).join(", ");
+      }
+      
+      return `
+        <tr style="border-bottom: 1px solid var(--color-border-subtle);">
+          <td style="padding: var(--space-s) 0; white-space: nowrap;">${date}</td>
+          <td style="padding: var(--space-s) 0; font-weight: 500;">${entry.title}</td>
+          <td style="padding: var(--space-s) 0;">${entry.category || ""}</td>
+          <td style="padding: var(--space-s) 0;">${links}</td>
+        </tr>`;
+    }).join("");
+
+    return `
+      <table class="works-table" style="width: 100%; border-collapse: collapse; margin-top: var(--space-l);">
+        <thead>
+          <tr style="border-bottom: 1px solid var(--color-border);">
+            <th style="text-align: left; padding: var(--space-s) 0;">Date</th>
+            <th style="text-align: left; padding: var(--space-s) 0;">Title</th>
+            <th style="text-align: left; padding: var(--space-s) 0;">Category</th>
+            <th style="text-align: left; padding: var(--space-s) 0;">Links</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>`;
   });
 
   return {

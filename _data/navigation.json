@@ -1,34 +1,37 @@
 {
-  "navbarPageOrder": [
+  "categories": [
     {
-      "page": "works"
+      "label": "Practice",
+      "pages": ["works", "photo-video", "blog"]
     },
     {
-      "page": "about"
+      "label": "Office",
+      "pages": ["about", "cv", "contact"]
     },
     {
-      "page": "cv"
+      "label": "Library",
+      "pages": ["likes", "inspiration", "philosophy", "things"]
     },
     {
-      "page": "likes"
-    },
-    {
-      "page": "photo-video"
-    },
-    {
-      "page": "hat"
-    },
-    {
-      "page": "cat"
-    },
-    {
-      "page": "structure"
-    },
-    {
-      "page": "blog"
-    },
-    {
-      "page": "contact"
+      "label": "Lab",
+      "pages": ["experiments", "lab", "structure", "hat", "cat"]
     }
+  ],
+  "navbarPageOrder": [
+    { "page": "works" },
+    { "page": "about" },
+    { "page": "cv" },
+    { "page": "likes" },
+    { "page": "photo-video" },
+    { "page": "hat" },
+    { "page": "cat" },
+    { "page": "structure" },
+    { "page": "blog" },
+    { "page": "contact" },
+    { "page": "experiments" },
+    { "page": "inspiration" },
+    { "page": "lab" },
+    { "page": "philosophy" },
+    { "page": "things" }
   ]
 }
