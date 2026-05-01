@@ -6,9 +6,17 @@ permalink: false
 
 # Eleventy Portfolio Forever
 
+[View Live Site](https://eleventy-portfolio-forever.vercel.app)
+
 A minimal, human-ergonomic portfolio built with [Eleventy](https://www.11ty.dev/) and [Bun](https://bun.sh/).
 
-**Live:** Deploy via Vercel/Netlify (see [Deployment](#deployment))
+## Layout Overview
+
+The site uses a responsive sidebar-main architecture designed for clarity and technical focus.
+
+| Desktop Layout | Mobile Layout |
+| :--- | :--- |
+| ![Desktop Layout](./desktop-layout.png) | ![Mobile Layout](./mobile-works.png) |
 
 ---
 
