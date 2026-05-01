@@ -1,3 +1,9 @@
+---
+title: Project README
+nav: false
+permalink: false
+---
+
 # Eleventy Portfolio Forever
 
 A minimal, human-ergonomic portfolio built with [Eleventy](https://www.11ty.dev/) and [Bun](https://bun.sh/).
@@ -68,8 +74,11 @@ That's it. One command.
 ## Usage
 
 ```bash
-# Start dev server with hot reload
+# Start dev server with live reload
 bun run dev
+
+# Or pick an explicit port if 3000 is busy
+PORT=4321 bun run dev
 
 # Build for production
 bun run build
@@ -87,7 +96,7 @@ bun run debug
 bun run check
 ```
 
-The dev server runs on `http://localhost:3000` by default.
+The dev server targets `http://localhost:3000` by default. If that port is already in use, `bun run dev` now fails fast instead of silently switching ports. Use `PORT=4321 bun run dev` to pick another port explicitly.
 
 ---
 
@@ -100,6 +109,7 @@ The dev server runs on `http://localhost:3000` by default.
 │
 ├── _data/                     # Global data (available in all templates)
 │   ├── profile.js             # Name, bio, location, availability
+│   ├── navigation.json        # Explicit navbar order for visible pages
 │   ├── works.js               # Project entries
 │   ├── talks.js               # Talks + interviews
 │   ├── skills.js              # Skills matrix
@@ -115,12 +125,11 @@ The dev server runs on `http://localhost:3000` by default.
 │   └── post.njk               # Blog post layout
 │
 ├── index.njk                  # Homepage only
-├── works.md                   # Standalone page, auto-added to nav
-├── about.md                   # Standalone page, auto-added to nav
-├── blog.md                    # Standalone page, auto-added to nav
-├── contact.md                 # Standalone page, auto-added to nav
+├── 1.md                       # Standalone page, visible in nav via nav: true
+├── 2.md                       # Standalone page, visible in nav via nav: true
+├── test.md                    # Blog landing page via title preset
 ├── blog/
-│   └── hello-world.md         # Blog post
+│   └── hello-world/index.md   # Blog post
 │
 ├── eleventy.config.js         # Eleventy configuration
 ├── package.json               # Bun scripts + dependencies
@@ -157,42 +166,65 @@ Appends a new entry to `_data/works.js`. Appears on the homepage and works page 
 bun run new:page "Page Title"
 ```
 
-Creates a new top-level `.md` page and adds it to the navbar automatically.
+Creates a new top-level `.md` page using a slug filename and shows it in the navbar by default.
+You do not write an order number in the page file anymore.
 
 ### How pages map to URLs
 
 - `index.njk` is the homepage and renders `/`.
-- A top-level Markdown file like `about.md` renders `/about/`.
+- A top-level Markdown file can be named anything, including `1.md` or `27.md`.
+- For top-level Markdown pages, the filename becomes the default URL slug.
+- Example: `lab.md` renders `/lab/` even if the title changes.
+- Some titles can have special behavior from `_data/settings.js -> PAGE_TITLE_PRESETS`.
+- Example: `title: Blog` can automatically map to `blog-index.njk` and `/blog/`.
 - A folder page like `blog/hello-world/index.md` renders `/blog/hello-world/`.
 
 ### How the navbar works
 
 - The navbar is generated from any page with `nav: true` in front matter.
 - The navbar label comes from `title`.
-- Use `navOrder` to control the left-to-right order.
-- If a page should exist but stay out of the navbar, remove `nav: true`.
+- The left-to-right order lives in `_data/navigation.json` and uses the page filename slug by default.
+- New nav pages that are not listed there fall to the end automatically.
+- If a page should exist but stay out of the navbar, set `nav: false`.
 - Visible page `title` values must be unique or Eleventy will fail with a page-validation error.
+- The workflow is: create the page first, then drag it into place in `/admin` -> `Navbar Order`.
 
 Example:
 
 ```md
 ---
-layout: page.njk
 title: Services
 nav: true
-navOrder: 5
 ---
 ```
 
+No `navOrder` field is needed.
+
+```json
+{
+  "navbarPageOrder": [
+    { "page": "works" },
+    { "page": "services" },
+    { "page": "contact" }
+  ]
+}
+```
+
+For normal top-level pages, `layout: page.njk` is inferred automatically. Only use an explicit layout when the page is a special case such as `blog-index.njk`, `works-index.njk`, or `post.njk`.
+
+If you want to change what generic pages use by default, edit `_data/settings.js` and update `DEFAULT_PAGE_LAYOUT`.
+
+If you want special title-based shortcuts like `Blog -> blog-index.njk`, edit `_data/settings.js` and update `PAGE_TITLE_PRESETS`.
+
 ### Editing from `/admin`
 
-- Generic standalone pages use `layout: page.njk` and can be created directly in Decap CMS.
-- `works.md` and `blog.md` are special index pages with dedicated layouts, so editors only change intro content in `/admin` and never touch the listing loops.
+- Top-level nav pages can be created directly in Decap CMS.
+- Navbar position is managed in the `/admin` Navigation section by dragging one ordered list instead of editing page-by-page numbers.
 - Blog posts use `layout: post.njk` and are fully editable in Decap CMS.
 
 ### Edit existing data
 
-Open any file in `_data/` and edit the exported arrays/objects. Changes hot-reload in dev mode.
+Open any file in `_data/` and edit the exported arrays/objects. Changes live-reload in dev mode.
 
 ---
 
@@ -237,7 +269,8 @@ For on-the-go editing straight from the browser, this site includes **[Decap CMS
 
 | Command | What it does |
 |---|---|
-| `bun run dev` | Start dev server with HMR on `:3000` |
+| `bun run dev` | Start dev server with live reload on `:3000` and fail if that port is occupied |
+| `bun run verify:live-output` | Prove deleted pages do not survive in `_site/` |
 | `bun run build` | Static build to `_site/` |
 | `bun run serve` | Serve `_site/` without watching |
 | `bun run clean` | Delete `_site/` |

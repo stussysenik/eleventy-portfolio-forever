@@ -1,6 +1,8 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import { pruneOrphanedOutput } from "./scripts/output-cleanup.js";
+import { inferPageKey, inferPageLayout, inferPageNav, inferPagePermalink, inferPageSlug } from "./scripts/page-metadata.js";
 
 function listTemplateFiles(dir, rootDir = dir) {
   const entries = readdirSync(dir, { withFileTypes: true });
@@ -66,9 +68,42 @@ function parseFrontMatter(filePath) {
   return data;
 }
 
+function readNavigationConfig(rootDir) {
+  const filePath = path.join(rootDir, "_data", "navigation.json");
+  const data = JSON.parse(readFileSync(filePath, "utf8"));
+  return Array.isArray(data.navbarPageOrder) ? data.navbarPageOrder : [];
+}
+
+function getNavbarPageOrder(rootDir) {
+  const seen = new Set();
+
+  return readNavigationConfig(rootDir)
+    .map((entry) => {
+      if (typeof entry === "string") {
+        return entry;
+      }
+
+      if (entry && typeof entry.page === "string") {
+        return entry.page;
+      }
+
+      return null;
+    })
+    .filter((pageKey) => {
+      if (!pageKey || seen.has(pageKey)) {
+        return false;
+      }
+
+      seen.add(pageKey);
+      return true;
+    });
+}
+
 function validatePageFrontMatter(rootDir) {
   const errors = [];
   const navTitleOwners = new Map();
+  const navPageKeys = new Map();
+  const navbarPageOrder = getNavbarPageOrder(rootDir);
   const files = listTemplateFiles(rootDir);
   const navLayouts = new Set(["page.njk", "blog-index.njk", "works-index.njk"]);
 
@@ -81,8 +116,9 @@ function validatePageFrontMatter(rootDir) {
       continue;
     }
 
-    const { title, nav, navOrder, navTitle } = data;
-    const layout = data.layout;
+    const { title, navOrder, navTitle } = data;
+    const layout = inferPageLayout(relativePath, data);
+    const nav = inferPageNav(relativePath, data);
 
     if (relativePath.startsWith("blog/") && relativePath.endsWith(".md") && layout !== "post.njk") {
       errors.push(
@@ -91,28 +127,6 @@ function validatePageFrontMatter(rootDir) {
           `  input: layout = ${JSON.stringify(layout)}`,
           `  error: blog entries must use post.njk`,
           `  fix: set layout: post.njk`,
-        ].join("\n"),
-      );
-    }
-
-    if (relativePath === "blog.md" && layout !== "blog-index.njk") {
-      errors.push(
-        [
-          `${sourcePath}`,
-          `  input: layout = ${JSON.stringify(layout)}`,
-          `  error: the blog index must use blog-index.njk`,
-          `  fix: set layout: blog-index.njk`,
-        ].join("\n"),
-      );
-    }
-
-    if (relativePath === "works.md" && layout !== "works-index.njk") {
-      errors.push(
-        [
-          `${sourcePath}`,
-          `  input: layout = ${JSON.stringify(layout)}`,
-          `  error: the works index must use works-index.njk`,
-          `  fix: set layout: works-index.njk`,
         ].join("\n"),
       );
     }
@@ -150,13 +164,13 @@ function validatePageFrontMatter(rootDir) {
       );
     }
 
-    if (navOrder !== undefined && nav !== true) {
+    if (navOrder !== undefined) {
       errors.push(
         [
           `${sourcePath}`,
           `  input: navOrder = ${JSON.stringify(navOrder)}`,
-          `  error: navOrder does nothing unless nav is true`,
-          `  fix: either add nav: true or remove navOrder`,
+          `  error: navOrder is no longer used`,
+          `  fix: remove navOrder and manage position in _data/navigation.json`,
         ].join("\n"),
       );
     }
@@ -165,8 +179,8 @@ function validatePageFrontMatter(rootDir) {
       continue;
     }
 
-    const navKey = String(title).trim().toLowerCase();
-    const existingOwner = navTitleOwners.get(navKey);
+    const navTitleKey = String(title).trim().toLowerCase();
+    const existingOwner = navTitleOwners.get(navTitleKey);
 
     if (existingOwner) {
       errors.push(
@@ -181,7 +195,9 @@ function validatePageFrontMatter(rootDir) {
       continue;
     }
 
-    navTitleOwners.set(navKey, sourcePath);
+    const pageKey = inferPageSlug(relativePath, data) ?? inferPageKey(relativePath);
+    navTitleOwners.set(navTitleKey, sourcePath);
+    navPageKeys.set(pageKey, sourcePath);
   }
 
   if (errors.length > 0) {
@@ -190,25 +206,20 @@ function validatePageFrontMatter(rootDir) {
         "Page validation failed.",
         "",
         "Mental model:",
-        "  filename  -> URL",
+        "  filename  -> URL and navbar key (for top-level Markdown pages)",
         "  title     -> page/browser title and navbar label",
-        "  nav       -> include page in navbar",
-        "  navOrder  -> navbar position",
-        "  layout    -> page type contract",
+        "  nav       -> navbar opt-in; set true to show a page, false to hide it",
+        "  navigation -> _data/navigation.json controls explicit navbar order",
+        "  layout    -> optional for top-level Markdown pages; defaults to page.njk",
         "",
         "Valid navbar page:",
         "  ---",
-        "  layout: page.njk",
         "  title: Test",
         "  nav: true",
-        "  navOrder: 5",
         "  ---",
         "",
-        "Hidden page:",
-        "  ---",
-        "  layout: page.njk",
-        "  title: Test",
-        "  ---",
+        "Ordered navbar entry:",
+        '  { "page": "test" }',
         "",
         "Problems:",
         errors.join("\n\n"),
@@ -220,6 +231,7 @@ function validatePageFrontMatter(rootDir) {
 export default function(eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
   eleventyConfig.on("eleventy.before", () => {
+    pruneOrphanedOutput(process.cwd(), path.join(process.cwd(), "_site"));
     validatePageFrontMatter(process.cwd());
   });
 
@@ -237,15 +249,28 @@ export default function(eleventyConfig) {
     return collectionApi.getFilteredByGlob("blog/**/*.md");
   });
 
-  // Nav pages: any template that declares navTitle joins the navbar.
+  // Nav pages: explicit nav opt-in, ordered by _data/navigation.json.
   eleventyConfig.addCollection("navPages", function(collectionApi) {
+    const explicitOrder = new Map(
+      getNavbarPageOrder(process.cwd()).map((pageKey, index) => [pageKey, index]),
+    );
+
     return collectionApi
       .getAll()
-      .filter((item) => item.data.nav === true && item.data.title && item.url && item.url !== "/")
+      .filter((item) => inferPageNav(item.inputPath, item.data) === true && item.data.title && item.url && item.url !== "/")
       .sort((a, b) => {
-        const orderA = a.data.navOrder ?? 999;
-        const orderB = b.data.navOrder ?? 999;
-        return orderA - orderB;
+        const keyA = inferPageSlug(a.inputPath, a.data) ?? inferPageKey(a.inputPath);
+        const keyB = inferPageSlug(b.inputPath, b.data) ?? inferPageKey(b.inputPath);
+        const orderA = explicitOrder.get(keyA) ?? Number.MAX_SAFE_INTEGER;
+        const orderB = explicitOrder.get(keyB) ?? Number.MAX_SAFE_INTEGER;
+
+        if (orderA !== orderB) {
+          return orderA - orderB;
+        }
+
+        const titleA = String(a.data.title || "").toLowerCase();
+        const titleB = String(b.data.title || "").toLowerCase();
+        return titleA.localeCompare(titleB) || a.inputPath.localeCompare(b.inputPath);
       });
   });
 
@@ -279,9 +304,17 @@ export default function(eleventyConfig) {
 
   // Draft support: skip files with draft: true in front matter
   eleventyConfig.addGlobalData("eleventyComputed", {
+    layout: (data) => {
+      return inferPageLayout(data.page?.inputPath, data);
+    },
+    nav: (data) => {
+      return inferPageNav(data.page?.inputPath, data);
+    },
     permalink: (data) => {
       if (data.draft) return false;
-      return data.permalink;
+
+      const inferredPermalink = inferPagePermalink(data.page?.inputPath, data);
+      return inferredPermalink ?? data.permalink;
     },
   });
 

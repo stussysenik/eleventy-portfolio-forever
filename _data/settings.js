@@ -2,6 +2,23 @@
 // Available in templates as {{ settings.FLAG_NAME }}
 
 export default {
+  // Default layout for normal top-level Markdown pages like 1.md, 9.md, 27.md
+  // Change this if you want new generic pages to render with a different shell.
+  DEFAULT_PAGE_LAYOUT: "page.njk",
+
+  // Special title-based page presets for top-level Markdown pages.
+  // Keep this small: only add titles that should get a special layout or route automatically.
+  PAGE_TITLE_PRESETS: {
+    blog: {
+      layout: "blog-index.njk",
+      permalink: "/blog/",
+    },
+    works: {
+      layout: "works-index.njk",
+      permalink: "/works/",
+    },
+  },
+
   // CMS Mode
   // "local"  — use decap-server for OAuth-free local editing (run: bun run cms:local)
   // "github" — use GitHub OAuth for production editing

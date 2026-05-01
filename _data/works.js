@@ -2,148 +2,105 @@ export const works = [
   {
     year: 2026,
     month: 1,
-    title: "mymind.com clone",
-    links: [
-      {
-        label: "personal software",
-        url: "https://curate-your-own-network.stussysenik.com",
-      },
+    title: "Project Cobalt • Mod 01",
+    narration: "A deep dive into high-precision mechanical interfaces. The goal was to minimize tactile latency while maintaining a brutalist geometric form factor. This prototype explores the relationship between cold-rolled steel and translucent resins.",
+    specs: {
+      material: "Grade 5 Titanium / Epoxy Resin",
+      dimensions: "120mm x 45mm x 12mm",
+      weight: "142g",
+      tolerance: "±0.01mm",
+    },
+    media: {
+      type: "image",
+      url: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1200&q=90",
+    },
+    satellites: [
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1557672199-6e8c8b2b8fac?auto=format&fit=crop&w=800&q=80",
     ],
-    featured: "orange",
-    category: "personal software",
+    category: "industrial",
   },
   {
     year: 2026,
     month: 1,
-    title: "iPod emulator",
-    links: [
-      {
-        label: "link",
-        url: "https://ipod-music.vercel.app",
-      },
+    title: "Kinetic Fluid System",
+    narration: "Observing the movement of high-viscosity fluids within a confined chamber. This video capture demonstrates the stabilization period after a 30-degree tilt, critical for the internal cooling sub-assembly of the Mark IV drive.",
+    specs: {
+      fluid: "99% Pure Silicone Oil",
+      vessel: "Borosilicate Glass",
+      temp: "22°C (STP)",
+      viscosity: "5000 cSt",
+    },
+    media: {
+      type: "mux",
+      playbackId: "DS00Spx1CV902MCtPj5WknGlR102V5HFkDe",
+      poster: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=90",
+    },
+    satellites: [
+      "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=800&q=80",
     ],
-    featured: "cloud",
-    category: "tool",
-    tools: ["JavaScript", "WebGL", "ARKit"],
+    category: "mechanical",
   },
   {
     year: 2026,
     month: 1,
-    title: "spinning wheel AR face filter lottery",
-    links: [
-      {
-        label: "try here",
-        url: "https://spinning-wheel-filter.vercel.app",
-      },
+    title: "Refractive Lens Housing",
+    narration: "Structural housing for a multi-element optical array. Designed with an integrated heat sink fins to prevent thermal expansion of the lens elements during continuous high-intensity laser operations.",
+    specs: {
+      alloy: "6061-T6 Aluminum",
+      finish: "Hard Anodized (Blue)",
+      elements: "7 Stage Poly",
+      mount: "Universal Rails",
+    },
+    media: {
+      type: "image",
+      url: "https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=1200&q=90",
+    },
+    satellites: [
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1550684376-efcbd6e3f031?auto=format&fit=crop&w=800&q=80",
     ],
-    featured: "ocean",
-    category: "tool",
-    tools: ["JavaScript", "WebGL", "ARKit"],
+    category: "mechanical",
   },
   {
     year: 2025,
     month: 12,
-    title: "uyr-problem",
-    links: [
-      {
-        label: "cooking",
-        url: "https://uyr-problem.vercel.app",
-      },
+    title: "Tactile Switch Array",
+    narration: "Testing the failure points of a custom mechanical keyboard switch. The blue translucent housing allows for high-speed camera analysis of spring compression and contact leaf deformation over 10M cycles.",
+    specs: {
+      actuation: "45g Linear",
+      travel: "3.5mm",
+      contacts: "Gold Plated",
+      housing: "Polycarbonate",
+    },
+    media: {
+      type: "image",
+      url: "https://images.unsplash.com/photo-1557672172-298e090bd0f1?auto=format&fit=crop&w=1200&q=90",
+    },
+    satellites: [
+      "https://images.unsplash.com/photo-1490818387583-1b5ef226d7f8?auto=format&fit=crop&w=800&q=80",
     ],
-    featured: "cloud",
-    category: "tool",
-    tools: ["JavaScript", "WebGL"],
+    category: "industrial",
   },
   {
     year: 2025,
-    month: 12,
-    title: "infinite checklist",
-    links: [
-      {
-        label: "todo",
-        url: "https://infinite-checklist.vercel.app",
-      },
-    ],
-    category: "tool",
-  },
-  {
-    year: 2025,
-    month: 12,
-    title: "typewriter that doesn't delete, or can't go back",
-    links: [
-      {
-        label: "try here",
-        url: "https://clean-writer.vercel.app",
-      },
-    ],
-    featured: "gold",
-    category: "tool",
-  },
-  {
-    year: 2025,
-    month: 12,
-    title: "ARE YOU HAVING A CREATIVE BLOCK?",
-    links: [
-      {
-        label: "link",
-        url: "https://creative-block.vercel.app",
-      },
-    ],
-    featured: "ocean",
-    category: "art",
-  },
-  {
-    year: 2025,
-    month: 12,
-    title: "AR b-boy filter",
-    links: [
-      {
-        label: "link",
-        url: "https://bboy-filter.vercel.app",
-      },
-    ],
-    featured: "pink",
-    category: "AR/XR",
-  },
-  {
-    year: 2024,
     month: 11,
-    title: "PH-213 - Electricity, Current and Magnetism concepts viz",
-    links: [{ label: "https", url: "https://ph213.vercel.app" }],
-    featured: "electric-green",
-    category: "science",
-  },
-  {
-    year: 2025,
-    month: 2,
-    title: "DVD corner video animation",
-    links: [
-      {
-        label: "link",
-        url: "https://dvd-video-animation.vercel.app",
-      },
+    title: "Modular Heat Sink",
+    narration: "An exploration into passive cooling for high-performance computing. The fin geometry is optimized for vertical air-flow, utilizing the natural convection currents within the chassis.",
+    specs: {
+      material: "C11000 Copper",
+      fins: "34 Independent",
+      surface: "1400 cm²",
+      interface: "Liquid Metal",
+    },
+    media: {
+      type: "image",
+      url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=90",
+    },
+    satellites: [
+      "https://images.unsplash.com/photo-1557672199-6e8c8b2b8fac?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=800&q=80",
     ],
-    category: "art",
-    tools: ["Three.js", "WebGL"],
-  },
-  {
-    year: 2024,
-    month: 10,
-    title: "@WAVELENGTH RADIO",
-    links: [
-      {
-        label: "link",
-        url: "https://wavelength-radio.vercel.app",
-      },
-    ],
-    featured: "cloud",
-    category: "music DJ",
-  },
-  {
-    year: 2026,
-    month: 4,
-    title: "Neon Dreams AR",
-    links: [{ label: "link", url: "#" }],
-    category: "technology",
+    category: "mechanical",
   },
 ];

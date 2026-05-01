@@ -1,7 +1,7 @@
 export const profile = {
   name: "Stüssy Senik",
   taglines: [
-    { lang: "de", text: "Design Engineer · Creative Producer" },
+    { lang: "de", text: "Design Engineer · Creative" },
     { lang: "ja", text: "クリエイティブ・テクノロジスト" },
   ],
   shortBio:

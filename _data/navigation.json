@@ -1,0 +1,34 @@
+{
+  "navbarPageOrder": [
+    {
+      "page": "works"
+    },
+    {
+      "page": "about"
+    },
+    {
+      "page": "cv"
+    },
+    {
+      "page": "likes"
+    },
+    {
+      "page": "photo-video"
+    },
+    {
+      "page": "hat"
+    },
+    {
+      "page": "cat"
+    },
+    {
+      "page": "structure"
+    },
+    {
+      "page": "blog"
+    },
+    {
+      "page": "contact"
+    }
+  ]
+}

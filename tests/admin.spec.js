@@ -24,10 +24,10 @@ test.describe("Admin Dashboard", () => {
     expect(body).toContain("collections:");
     expect(body).toContain("label: \"Blog Posts\"");
     expect(body).toContain("name: \"pages\"");
-    expect(body).toContain("name: \"site_pages\"");
+    expect(body).toContain("name: \"navigation\"");
     expect(body).toContain("media_folder: \"assets/uploads\"");
     expect(body).toContain("default: \"post.njk\"");
-    expect(body).toContain("value: \"page.njk\"");
+    expect(body).toContain("widget: \"relation\"");
     // Cloudinary is commented out (starts with #)
     expect(body).toContain("# media_library:");
     expect(body).toContain("#   name: cloudinary");
@@ -240,10 +240,8 @@ This is a test draft post created by the Playwright test suite.
 
   test("creates a generic page entry", async ({ request }) => {
     const content = `---
-layout: page.njk
 title: "Test Admin Page"
 nav: true
-navOrder: 9
 ---
 This page was created through the CMS proxy.
 `;
@@ -273,8 +271,8 @@ This page was created through the CMS proxy.
     expect(res.status()).toBe(200);
     expect(fs.existsSync(TEST_PAGE)).toBe(true);
     const fileBody = fs.readFileSync(TEST_PAGE, "utf8");
-    expect(fileBody).toContain("layout: page.njk");
     expect(fileBody).toContain('title: "Test Admin Page"');
+    expect(fileBody).toContain("nav: true");
   });
 });
 

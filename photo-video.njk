@@ -1,0 +1,62 @@
+---
+title: Photo/Video
+nav: true
+layout: page.njk
+---
+
+A chronological index of projects. See the [homepage](/) for the full presentation.
+
+<script src="https://cdn.jsdelivr.net/npm/@mux/mux-player"></script>
+
+<div class="media-grid">
+{% for entry in works.works %}
+  {% if entry.media %}
+    <div class="media-card">
+      <div class="media-card-visual">
+        {% if entry.media.type == 'video' %}
+          <video 
+            src="{{ entry.media.url }}" 
+            poster="{{ entry.media.poster }}" 
+            muted 
+            loop 
+            onmouseover="this.play()" 
+            onmouseout="this.pause();this.currentTime=0;"
+          ></video>
+        {% elif entry.media.type == 'mux' %}
+          <mux-player
+            playback-id="{{ entry.media.playbackId }}"
+            poster="{{ entry.media.poster }}"
+            muted
+            loop
+            style="width:100%; height:100%; display:block;"
+          ></mux-player>
+        {% else %}
+          <img src="{{ entry.media.url }}" alt="{{ entry.title }}" loading="lazy">
+        {% endif %}
+      </div>
+      <div class="media-card-info">
+        <div class="media-card-header">
+          <span class="media-card-title">{{ entry.title }}</span>
+          {% if entry.narration %}<p class="media-card-narration">{{ entry.narration }}</p>{% endif %}
+        </div>
+        
+        {% if entry.specs %}
+        <div class="media-card-specs">
+          {% for key, value in entry.specs %}
+            <div class="spec-item">
+              <span class="spec-label">{{ key }}</span>
+              <span class="spec-value">{{ value }}</span>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="media-card-footer">
+          <span class="media-card-id">PRTCL-{{ entry.year }}.{{ loop.index0 | padStart(3, '0') }}</span>
+          {% if entry.category %}<span class="media-card-cat">{{ entry.category }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+</div>

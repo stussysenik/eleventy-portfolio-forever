@@ -181,61 +181,22 @@ collections:
             fields:
               - { label: "Type Label", name: "type_label", widget: "hidden", default: "Divider" }
 
-  - name: "site_pages"
-    label: "Site Pages"
-    files:
-      - label: "Works Index"
-        name: "works_index"
-        file: "works.md"
-        fields: &nav_page_fields
-          - { label: "Layout", name: "layout", widget: "hidden", default: "works-index.njk" }
-          - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
-          - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
-          - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
-          - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Introductory text shown above the auto-generated list." }
-          - label: "Content Blocks"
-            name: "blocks"
-            widget: "list"
-            required: false
-            hint: "Optional visual sections rendered after the page content."
-            summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
-            types: *content_block_types
-      - label: "Blog Index"
-        name: "blog_index"
-        file: "blog.md"
-        fields:
-          - { label: "Layout", name: "layout", widget: "hidden", default: "blog-index.njk" }
-          - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
-          - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
-          - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
-          - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Introductory text shown above the auto-generated post list." }
-          - label: "Content Blocks"
-            name: "blocks"
-            widget: "list"
-            required: false
-            hint: "Optional visual sections rendered after the page content."
-            summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
-            types: *content_block_types
-
   - name: "pages"
-    label: "Pages"
+    label: "Pages to Show in Navbar"
     folder: "."
     create: true
     extension: md
     format: frontmatter
     slug: "{{slug}}"
-    preview_path: "{{slug}}/"
-    sortable_fields: ["title", "navOrder"]
+    sortable_fields: ["title"]
     summary: "{{title}}"
     filter:
-      field: "layout"
-      value: "page.njk"
+      field: "nav"
+      value: true
     fields:
-      - { label: "Layout", name: "layout", widget: "hidden", default: "page.njk" }
-      - { label: "Title", name: "title", widget: "string", hint: "Used for the page heading, browser title, and navbar label." }
-      - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false }
-      - { label: "Navbar Order", name: "navOrder", widget: "number", value_type: "int", default: 5, min: 1, step: 1, required: false, hint: "Lower numbers appear earlier in the navbar." }
-      - { label: "Body", name: "body", widget: "markdown", required: false, hint: "Main page content. The title is rendered automatically." }
+      - { label: "Page Title", name: "title", widget: "string", hint: "Step 1 of 2. Create the page here. The title is the visible label. It no longer controls the URL." }
+      - { label: "Show in Navbar", name: "nav", widget: "boolean", default: true, required: false, hint: "Keep this on if the page should appear in the top navigation." }
+      - { label: "Page Content", name: "body", widget: "markdown", required: false, hint: "Main page content. You do not set a navbar number in this file anymore. For top-level pages, the filename is the default URL slug." }
       - label: "Content Blocks"
         name: "blocks"
         widget: "list"
@@ -243,3 +204,24 @@ collections:
         hint: "Optional visual sections rendered after the main markdown body."
         summary: "{{fields.type_label}}: {{fields.heading | default(fields.caption | default(fields.url | default('Block')))}}"
         types: *content_block_types
+
+  - name: "navigation"
+    label: "Navbar Order"
+    files:
+      - label: "Drag Pages Into Navbar Order"
+        name: "navbar_order"
+        file: "_data/navigation.json"
+        fields:
+          - label: "Visible Navbar Pages"
+            name: "navbarPageOrder"
+            widget: "list"
+            hint: "Step 2 of 2. Create the page first in 'Pages to Show in Navbar', then drag it here. Top item = 1st link in the navbar. No page file stores an order number anymore. If you rename a page file, the old entry is ignored until you drag the renamed page back here."
+            summary: "{{fields.page}}"
+            fields:
+              - label: "Page Slug"
+                name: "page"
+                widget: "relation"
+                collection: "pages"
+                search_fields: ["title"]
+                display_fields: ["title"]
+                value_field: "{{slug}}"
