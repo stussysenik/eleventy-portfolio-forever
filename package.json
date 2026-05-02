@@ -12,6 +12,7 @@
     "verify:live-output": "bun scripts/verify-live-output.ts",
     "new:post": "bun scripts/new-post.ts",
     "new:work": "bun scripts/new-work.ts",
+    "new:ios": "bun scripts/new-work.ts --ios",
     "new:page": "bun scripts/new-page.ts",
     "check": "bun scripts/check-links.ts",
     "cms:local": "npx decap-server",

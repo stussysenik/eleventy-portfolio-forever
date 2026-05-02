@@ -9,7 +9,7 @@ function listTemplateFiles(dir, rootDir = dir) {
   const files = [];
 
   for (const entry of entries) {
-    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "_site") {
+    if (entry.name.startsWith(".") || entry.name === "node_modules" || entry.name === "_site") {
       continue;
     }
 
@@ -254,6 +254,12 @@ export default function(eleventyConfig) {
   eleventyConfig.addFilter("last", (arr) => {
     if (!Array.isArray(arr)) return arr;
     return arr[arr.length - 1];
+  });
+
+  // Filter works by category
+  eleventyConfig.addFilter("filterByCategory", (works, category) => {
+    if (!Array.isArray(works)) return [];
+    return works.filter(w => w.category && w.category.toLowerCase().includes(category.toLowerCase()));
   });
 
   // Posts collection: all Markdown files in blog/ (flat or folder-based)

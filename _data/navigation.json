@@ -2,7 +2,7 @@
   "categories": [
     {
       "label": "Practice",
-      "pages": ["works", "photo-video", "blog"]
+      "pages": ["works", "ios", "free-gifts", "photo-video", "blog"]
     },
     {
       "label": "Office",
@@ -14,17 +14,17 @@
     },
     {
       "label": "Lab",
-      "pages": ["experiments", "lab", "structure", "hat", "cat"]
+      "pages": ["experiments", "lab", "structure"]
     }
   ],
   "navbarPageOrder": [
     { "page": "works" },
+    { "page": "ios" },
+    { "page": "free-gifts" },
     { "page": "about" },
     { "page": "cv" },
     { "page": "likes" },
     { "page": "photo-video" },
-    { "page": "hat" },
-    { "page": "cat" },
     { "page": "structure" },
     { "page": "blog" },
     { "page": "contact" },

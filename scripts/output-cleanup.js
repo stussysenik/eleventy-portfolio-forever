@@ -20,6 +20,10 @@ function walk(directory, files = []) {
       continue;
     }
 
+    if (entry.name.startsWith(".")) {
+      continue;
+    }
+
     if (TEMPLATE_EXTENSIONS.has(path.extname(entry.name))) {
       files.push(path.join(directory, entry.name));
     }
