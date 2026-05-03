@@ -1,22 +1,24 @@
 import { mount } from 'svelte';
-import Hero from '../_includes/components/Hero.svelte';
-import Works from '../_includes/components/Works.svelte';
+import Hero from '@components/Hero.svelte';
+import Works from '@components/Works.svelte';
 
 // Mount Hero if placeholder exists
 const heroTarget = document.getElementById('svelte-hero');
+const supersetData = window.__SUPERSET_DATA__ || {};
+
 if (heroTarget) {
   mount(Hero, {
     target: heroTarget,
+    props: { data: supersetData }
   });
 }
 
 // Mount Works if placeholder exists
 const worksTarget = document.getElementById('svelte-works');
 if (worksTarget) {
-  const worksData = window.__WORKS_DATA__ || [];
   mount(Works, {
     target: worksTarget,
-    props: { works: worksData }
+    props: { works: supersetData.works || [] }
   });
 }
 

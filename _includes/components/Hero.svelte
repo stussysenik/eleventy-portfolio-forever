@@ -1,6 +1,9 @@
 <script>
   import { onMount } from 'svelte';
   
+  export let data = {};
+  const { profile = {} } = data;
+
   let canvas;
   let ctx;
   let blobs = [];
@@ -44,14 +47,12 @@
     
     let frame;
     const loop = () => {
-      // Very faint clear to create "trails" or liquid feel
       ctx.fillStyle = 'var(--bg)';
       ctx.globalAlpha = 0.1;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.globalAlpha = 1.0;
       
       blobs.forEach(b => {
-        // Soft physics: move towards mouse or random targets
         let dx = (mouse.x || b.targetX) - b.x;
         let dy = (mouse.y || b.targetY) - b.y;
         
@@ -63,7 +64,6 @@
         b.x += b.vx;
         b.y += b.vy;
         
-        // Render as soft gradients
         let grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.size);
         grad.addColorStop(0, b.color);
         grad.addColorStop(1, 'transparent');
@@ -90,6 +90,22 @@
 
 <canvas bind:this={canvas} class="liquid-playground"></canvas>
 
+{#if profile.name}
+<div class="hero-overlay container stack stack-m">
+  <div class="hero-content">
+    <div class="stack stack-xs">
+      <h1 class="hero-name">{profile.name}</h1>
+      {#if profile.taglines && profile.taglines.length > 0}
+        <p class="hero-tagline">{profile.taglines[0].text}</p>
+      {/if}
+    </div>
+    {#if profile.shortBio}
+      <p class="hero-bio">{profile.shortBio}</p>
+    {/if}
+  </div>
+</div>
+{/if}
+
 <style>
   .liquid-playground {
     position: fixed;
@@ -101,5 +117,32 @@
     pointer-events: none;
     filter: blur(40px) contrast(1.2);
     opacity: 0.4;
+  }
+
+  .hero-overlay {
+    position: relative;
+    z-index: 10;
+    padding-block: var(--gap-y);
+    pointer-events: none;
+    display: none; /* Hidden by default, shown when svelte-hero is intended to override */
+  }
+
+  :global(#svelte-hero) .hero-overlay {
+    display: block;
+  }
+
+  .hero-name {
+    color: var(--accent);
+    text-shadow: 0 0 40px var(--accent-glow);
+  }
+
+  .hero-content {
+    max-width: var(--measure);
+  }
+
+  .hero-bio {
+    font-size: var(--text-base);
+    line-height: 1.618;
+    color: var(--text-secondary);
   }
 </style>

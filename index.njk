@@ -48,7 +48,14 @@ layout: base.njk
 </section>
 
 <script>
-  window.__WORKS_DATA__ = {{ works.works | excludeWip | dump | safe }};
+  window.__SUPERSET_DATA__ = {
+    profile: {{ profile.profile | dump | safe }},
+    works: {{ works.works | excludeWip | dump | safe }},
+    skills: {{ skills.skills | dump | safe }},
+    tools: {{ tools.tools | dump | safe }},
+    social: {{ social.socialLinks | dump | safe }},
+    settings: {{ settings | dump | safe }}
+  };
 </script>
 
 <!-- Skills -->
