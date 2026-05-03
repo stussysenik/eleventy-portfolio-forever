@@ -1,12 +1,13 @@
 # High-Fidelity Design System & Constraint Engine
 
 ## Goal
-Implement a mathematically driven, highest-fidelity generative design system across the workspace. This includes upgrading to the OKLCH color space for perceptual uniformity, utilizing a Cassowary-inspired constraint-based layout engine leveraging the golden ratio and perfect fourth, supporting high-bitrate video, and prioritizing content-first wrapping for responsiveness.
+Implement a mathematically driven, highest-fidelity generative design system across the workspace. This includes upgrading to the OKLCH color space for perceptual uniformity, utilizing a Cassowary-inspired constraint-based layout engine leveraging the golden ratio and perfect fourth. The aesthetic must reflect a Pentagram/Collins generative white-label portfolio brand system—brutalist, minimal, and content-rich by default. This involves "functional visual reactive programming" where negative spaces and gaps are calculated logic rather than arbitrary values, ensuring all elements remain visible and proportionally correct without overflow. Finally, full templates (CV, blog, reading sections) must be integrated and cross-hyperlinked, featuring a rigorous footnote system by default.
 
 ## Context & Rationale
+- **Functional Visual Reactive Programming & Rust Layout Engine:** Layouts behave like equations evaluated by a highly performant 2D physics-like Rust layout engine working alongside CSS Grid. Both **positive content areas** and **negative spaces/gaps** are computationally derived using Cassowary constraint logic to maintain visual tension and readability. This drives the Brutalist minimal aesthetic where content dictates form, and absolutely all spacing (positive bounds, negative gaps) has an underlying strict mathematical logic rather than arbitrary pixels.
 - **Color Fidelity (OKLCH):** The web is moving to wide-gamut displays (P3). Standard HEX/RGB colors lack perceptual uniformity (equal lightness across hues) and cannot express the full vibrancy of modern screens. OKLCH guarantees consistent lightness and opens up ~30-50% more colors, ensuring enterprise-ready accessibility and premium "Stüssy/dcal" aesthetic quality.
 - **Typographic & Spatial Constraints:** Hardcoded pixel values (`px`) break fluidity and require arbitrary media queries. Using mathematically derived ratios (Perfect Fourth for typography, Golden Ratio for spacing/layout) ensures the system feels fundamentally "correct" and proportionate at any viewport without manual intervention.
-- **Content-First Media:** Images, video, and figures should default to `width: fit-content; max-width: 100%;` to respect their intrinsic resolution and prevent aggressive scaling that distorts layouts or forces poor mobile experiences.
+- **Content-First Media & Overflow Prevention:** Images, video, and figures should default to `width: fit-content; max-width: 100%;` to respect their intrinsic resolution. Constraint-based negative spacing ensures these elements do not break mobile responsiveness or overflow their layout boundaries.
 - **High-Bitrate Video:** Media delivery needs to support premium quality without repository bloat (as outlined in `MEDIA_AND_ADMIN.md`).
 
 ## Implementation Checklist
@@ -32,12 +33,18 @@ Implement a mathematically driven, highest-fidelity generative design system acr
 - [x] Convert Dark Theme variables to matching `oklch()` values with adjusted lightness for high contrast.
 - [ ] Add `@media (color-gamut: p3)` fallbacks or enhancements if necessary (OKLCH handles degradation gracefully in modern browsers, but explicit P3 boosting can be added for hero elements).
 
-### 4. Media & Responsiveness
+### 4. Media, Responsiveness & Negative Space Logic
 - [x] Implement content-first wrapping: `img, video, picture, figure { width: fit-content; max-width: 100%; }`.
-- [x] Add precision hover micro-interactions (using golden ratio spacing adjustments) to navigation links (sidebar and mobile-nav) to demonstrate UI/DX polish.
-- [ ] Ensure mobile `nav` and overall container constraints gracefully handle the content-first wraps without overflowing the viewport.
+- [x] Add precision hover micro-interactions (using golden ratio spacing adjustments) to navigation links.
+- [ ] Connect CSS variables to a CSS Grid constraint-based system to ensure all elements remain visible without horizontal overflow on mobile.
+- [ ] Enforce negative space logic: ensure spacing (`padding`, `margin`, `gap`) between distinct sections is mathematically derived to create structural tension (Brutalist Minimal aesthetic).
 
-### 5. Architecture & Standards Sync
+### 5. Content-Rich Templates & Footnotes
+- [ ] Create or update full templates (CV, Blog, Works) with deep interlinking to mimic a white-label brand portfolio.
+- [ ] Implement a footnote design system in CSS using constraint-based typographic ratios, designed to float or sit rigorously at the bottom of the reading section.
+- [ ] Validate that footnote hyperlinking works flawlessly in the Eleventy markdown rendering.
+
+### 6. Architecture & Standards Sync
 - [ ] Verify that high-bitrate video implementations (when added via Cloudinary or Mux as per `MEDIA_AND_ADMIN.md`) respect the new constraint-based wrappers and OKLCH overlays.
 
 ## Deferred / Next Steps
