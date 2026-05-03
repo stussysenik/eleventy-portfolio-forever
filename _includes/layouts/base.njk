@@ -63,6 +63,13 @@
                   
                   {% if navPage %}
                     <a href="{{ navPage.url }}"{% if page.url == navPage.url %} aria-current="page"{% endif %}>{{ navPage.data.title }}</a>
+                    {% if pageKey == "blog" %}
+                      <div class="sidebar-sub-links stack stack-3xs" style="margin-left: var(--space-s); margin-top: var(--space-3xs); margin-bottom: var(--space-xs); border-left: 1px solid var(--border); padding-left: var(--space-s); gap: var(--space-3xs);">
+                        {% for post in collections.posts | reverse %}
+                          <a href="{{ post.url }}" style="font-size: var(--text-xs); color: var(--text-muted); line-height: 1.3;" {% if page.url == post.url %} aria-current="page"{% endif %}>{{ post.data.title }}</a>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
                   {% endif %}
                 {% endfor %}
               </div>
