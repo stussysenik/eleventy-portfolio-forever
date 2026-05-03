@@ -2,10 +2,16 @@
 layout: base.njk
 ---
 
-{% if title %}
-  <header class="page-header" style="margin-bottom: var(--space-xl);">
-    <h1>{{ title }}</h1>
-  </header>
-{% endif %}
+{% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
 
-{{ content | safe }}
+<div class="container stack stack-gap">
+  {% if title %}
+    <header class="page-header">
+      <h1>{{ title }}</h1>
+    </header>
+  {% endif %}
+
+  <div class="page-content stack stack-m">
+    {{ content | safe }}
+  </div>
+</div>

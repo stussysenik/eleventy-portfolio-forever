@@ -51,8 +51,13 @@
       </section>
 
     {% elif block.type_label == "Code" %}
-      <figure class="block block--code">
-        {% if block.language %}<div class="spec-label">{{ block.language }}</div>{% endif %}
+      <figure class="block block--code stack stack-3xs">
+        {% if block.language %}
+          <div class="cluster cluster-s" style="justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--border); padding-bottom: var(--space-3xs);">
+            <span class="badge">{{ block.language }}</span>
+            <span class="card-meta">Read-only</span>
+          </div>
+        {% endif %}
         <pre><code>{{ block.code }}</code></pre>
         {% if block.caption %}<figcaption>{{ block.caption }}</figcaption>{% endif %}
       </figure>

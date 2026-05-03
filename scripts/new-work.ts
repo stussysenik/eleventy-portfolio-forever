@@ -142,7 +142,7 @@ A collection of ${pageTitle.toLowerCase()}-focused work.
   <span class="section-count">{{ filteredWorks.length }}</span>
 </div>
 
-{% entryList filteredWorks %}
+{{ entryList(filteredWorks) }}
 `;
     writeFileSync(pagePath, pageContent);
     console.log(`✅ Created page: ${pagePath}`);

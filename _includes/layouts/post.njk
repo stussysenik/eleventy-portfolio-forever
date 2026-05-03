@@ -73,7 +73,7 @@ layout: base.njk
 {% endif %}
 
 {# Body Content #}
-<div class="post-body{% if layout_style %} post-body--{{ layout_style }}{% endif %}">
+<div class="post-body reading-mode{% if layout_style %} post-body--{{ layout_style }}{% endif %}">
   {{ content | safe }}
 </div>
 

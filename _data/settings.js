@@ -34,6 +34,10 @@ export default {
   // false — publish immediately on save
   EDITORIAL_WORKFLOW: process.env.EDITORIAL_WORKFLOW !== "false",
 
+  // Feature Flag: Show Work In Progress
+  // Visible in dev by default, hidden in production unless explicitly enabled.
+  SHOW_WIP: process.env.SHOW_WIP === "true" || process.env.NODE_ENV === "development",
+
   // Site URL
   SITE_URL: process.env.SITE_URL || "https://eleventy-portfolio-forever.vercel.app",
 

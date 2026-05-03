@@ -3,6 +3,8 @@ title: iOS
 nav: true
 ---
 
+{% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
+
 A collection of iOS and mobile-focused work.
 
 {% set iosWorks = works.works | filterByCategory("ios") %}
@@ -13,4 +15,4 @@ A collection of iOS and mobile-focused work.
   <span class="section-count">{{ iosWorks.length }}</span>
 </div>
 
-{% entryList iosWorks %}
+{{ entryList(iosWorks) }}

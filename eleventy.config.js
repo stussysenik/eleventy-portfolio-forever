@@ -1,6 +1,7 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
+import settings from "./_data/settings.js";
 import { pruneOrphanedOutput } from "./scripts/output-cleanup.js";
 import { inferPageKey, inferPageLayout, inferPageNav, inferPagePermalink, inferPageSlug } from "./scripts/page-metadata.js";
 
@@ -259,12 +260,27 @@ export default function(eleventyConfig) {
   // Filter works by category
   eleventyConfig.addFilter("filterByCategory", (works, category) => {
     if (!Array.isArray(works)) return [];
-    return works.filter(w => w.category && w.category.toLowerCase().includes(category.toLowerCase()));
+    let filtered = works.filter(w => w.category && w.category.toLowerCase().includes(category.toLowerCase()));
+    if (!settings.SHOW_WIP) {
+      filtered = filtered.filter(w => !w.wip);
+    }
+    return filtered;
+  });
+
+  // General WIP filter for data arrays
+  eleventyConfig.addFilter("excludeWip", (items) => {
+    if (!Array.isArray(items)) return items;
+    if (settings.SHOW_WIP) return items;
+    return items.filter(item => !item.wip);
   });
 
   // Posts collection: all Markdown files in blog/ (flat or folder-based)
   eleventyConfig.addCollection("posts", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("blog/**/*.md");
+    let posts = collectionApi.getFilteredByGlob("blog/**/*.md");
+    if (!settings.SHOW_WIP) {
+      posts = posts.filter(item => !item.data.wip);
+    }
+    return posts;
   });
 
   // Nav pages: explicit nav opt-in, ordered by _data/navigation.json.
@@ -273,8 +289,12 @@ export default function(eleventyConfig) {
       getNavbarPageOrder(process.cwd()).map((pageKey, index) => [pageKey, index]),
     );
 
-    return collectionApi
-      .getAll()
+    let items = collectionApi.getAll();
+    if (!settings.SHOW_WIP) {
+      items = items.filter(item => !item.data.wip);
+    }
+
+    return items
       .filter((item) => inferPageNav(item.inputPath, item.data) === true && item.data.title && item.url && item.url !== "/")
       .sort((a, b) => {
         const keyA = inferPageSlug(a.inputPath, a.data) ?? inferPageKey(a.inputPath);
@@ -334,86 +354,6 @@ export default function(eleventyConfig) {
       const inferredPermalink = inferPagePermalink(data.page?.inputPath, data);
       return inferredPermalink ?? data.permalink;
     },
-  });
-
-  // Entry List Shortcode (for Homepage and Lists)
-  eleventyConfig.addShortcode("entryList", function(entries) {
-    if (!entries || !entries.length) return "";
-
-    const items = entries.map(entry => {
-      const date = entry.month 
-        ? `${entry.year}.${String(entry.month).padStart(2, '0')}`
-        : `${entry.year}`;
-      
-      let meta = "";
-      if (entry.category) meta += `<span class="entry-meta">${entry.category}</span>`;
-      if (entry.tools) meta += `<span class="entry-meta">${entry.tools.join(", ")}</span>`;
-
-      let links = "";
-      if (entry.links && entry.links.length > 0) {
-        links = `<span class="entry-links">` + 
-          entry.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join("") + 
-          `</span>`;
-      }
-
-      // If there's a primary link, make the title clickable
-      const primaryUrl = (entry.links && entry.links.length > 0) ? entry.links[0].url : null;
-      const titleDisplay = primaryUrl 
-        ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="entry-title-link">${entry.title}</a>`
-        : entry.title;
-
-      return `
-        <li class="entry">
-          <span class="entry-date">${date}</span>
-          <div class="entry-content">
-            <span class="entry-title">${titleDisplay}</span>
-            ${meta}
-            ${links}
-          </div>
-        </li>`;
-    }).join("");
-
-    return `<ul class="entry-list">${items}</ul>`;
-  });
-
-  // Works Table Shortcode
-  eleventyConfig.addShortcode("worksTable", function() {
-    const worksData = this.ctx.works?.works || [];
-    if (!worksData.length) return "";
-
-    const rows = worksData.map(entry => {
-      const date = entry.month 
-        ? `${entry.year}.${String(entry.month).padStart(2, '0')}`
-        : `${entry.year}`;
-      
-      let links = "";
-      if (entry.links && entry.links.length > 0) {
-        links = entry.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" style="font-family:var(--font-mono); font-size:var(--text-xs);">${l.label}</a>`).join(", ");
-      }
-      
-      return `
-        <tr style="border-bottom: 1px solid var(--color-border-subtle);">
-          <td style="padding: var(--space-s) 0; white-space: nowrap;">${date}</td>
-          <td style="padding: var(--space-s) 0; font-weight: 500;">${entry.title}</td>
-          <td style="padding: var(--space-s) 0;">${entry.category || ""}</td>
-          <td style="padding: var(--space-s) 0;">${links}</td>
-        </tr>`;
-    }).join("");
-
-    return `
-      <table class="works-table" style="width: 100%; border-collapse: collapse; margin-top: var(--space-l);">
-        <thead>
-          <tr style="border-bottom: 1px solid var(--color-border);">
-            <th style="text-align: left; padding: var(--space-s) 0;">Date</th>
-            <th style="text-align: left; padding: var(--space-s) 0;">Title</th>
-            <th style="text-align: left; padding: var(--space-s) 0;">Category</th>
-            <th style="text-align: left; padding: var(--space-s) 0;">Links</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows}
-        </tbody>
-      </table>`;
   });
 
   return {

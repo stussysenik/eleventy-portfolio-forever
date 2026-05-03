@@ -178,9 +178,8 @@ This maps to the `.center-wide.box-m` primitive in `base.njk`, ensuring a standa
 ### Styling & Synchronization
 
 To maintain a "Single Source of Truth":
-- Use `{% entryList works.works %}` for the standard list view (matches homepage styling).
-- Use `{% worksTable %}` if you need a detailed tabular view with a dedicated links column.
-- All rendering logic is centralized in `eleventy.config.js` shortcodes.
+- Use `{{ "{" }}{{ "{" }} entryList(works.works) {{ "}" }}{{ "}" }}` for the standard list view (matches homepage styling).
+- All rendering logic is centralized in `_includes/macros.njk` for zero-bundle portability.
 
 ### New page
 

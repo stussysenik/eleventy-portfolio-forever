@@ -3,6 +3,8 @@ title: Free Gifts
 nav: true
 ---
 
+{% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
+
 A collection of free resources, templates, and digital assets.
 
 {% set giftWorks = works.works | filterByCategory("free-gifts") %}
@@ -13,4 +15,4 @@ A collection of free resources, templates, and digital assets.
   <span class="section-count">{{ giftWorks.length }}</span>
 </div>
 
-{% entryList giftWorks %}
+{{ entryList(giftWorks) }}

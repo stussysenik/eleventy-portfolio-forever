@@ -1,0 +1,136 @@
+{# 
+  Standard Component Library (Nunjucks Macros)
+  Zero-bundle, static, and accessible.
+#}
+
+{% macro button(label, url, type="primary", external=false) %}
+  <a href="{{ url }}" 
+     class="button button--{{ type }}" 
+     {% if external %}target="_blank" rel="noopener noreferrer"{% endif %}
+     role="button">
+    {{ label }}
+  </a>
+{% endmacro %}
+
+{% macro card(title, description, url, meta=null, image=null) %}
+  <article class="card stack stack-s">
+    {% if image %}
+      <div class="card-image aspect-golden">
+        <img src="{{ image }}" alt="{{ title }}" loading="lazy">
+      </div>
+    {% endif %}
+    <div class="stack stack-3xs">
+      <h3 class="card-title">
+        <a href="{{ url }}" class="entry-title-link">{{ title }}</a>
+      </h3>
+      {% if description %}
+        <p class="card-description">{{ description }}</p>
+      {% endif %}
+      {% if meta %}
+        <div class="card-meta">{{ meta }}</div>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro badge(label, type="neutral") %}
+  <span class="badge badge--{{ type }}">{{ label }}</span>
+{% endmacro %}
+
+{% macro spacer(size="m") %}
+  <div class="spacer spacer--{{ size }}" aria-hidden="true"></div>
+{% endmacro %}
+
+{% macro wipBadge() %}
+  <span class="badge" style="background: var(--text); color: var(--bg); border-style: dashed;">WIP</span>
+{% endmacro %}
+
+{% macro entryList(entries) %}
+  {% if entries and entries.length > 0 %}
+    <ul class="entry-list">
+      {% for entry in entries %}
+        {% set isWip = entry.wip %}
+        <li class="entry {% if isWip %}wip-item{% endif %}" style="{% if entry.color %}--accent: {{ entry.color }};{% endif %}">
+          <span class="entry-date">{{ entry.year }}{% if entry.month %}.{{ entry.month | padStart(2, "0") }}{% endif %}</span>
+          <div class="entry-content">
+            <span class="entry-title">
+              {% if isWip %}{{ wipBadge() }} {% endif %}
+              {% set primaryUrl = entry.links[0].url if entry.links and entry.links.length > 0 else null %}
+              {% if primaryUrl %}
+                <a href="{{ primaryUrl }}" target="_blank" rel="noopener noreferrer" class="entry-title-link">{{ entry.title }}</a>
+              {% else %}
+                {{ entry.title }}
+              {% endif %}
+            </span>
+            
+            <div class="cluster cluster-xs">
+              {% if entry.category %}
+                <span class="entry-meta">{{ entry.category }}</span>
+              {% endif %}
+              {% if entry.tools %}
+                {% for tool in entry.tools %}
+                  <span class="entry-meta">{{ tool }}</span>
+                {% endfor %}
+              {% endif %}
+            </div>
+
+            {% if entry.links and entry.links.length > 0 %}
+              <div class="entry-links">
+                {% for link in entry.links %}
+                  <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+
+{% macro asciiDonut() %}
+  <div class="donut-container cluster cluster-m" style="justify-content: center; overflow: hidden; min-height: 250px;">
+    <pre id="donut" class="font-mono" style="font-size: 8px; line-height: 8px; cursor: default; user-select: none; color: var(--accent); background: none; border: none; padding: 0;"></pre>
+  </div>
+  <script>
+    (function() {
+      var pre = document.getElementById('donut');
+      if (!pre) return;
+      var x = 1760;
+      var z = 0, y = 0;
+      var a = 1, b = 1;
+      
+      function render() {
+        var b_arr = [];
+        var z_arr = [];
+        a += 0.07;
+        b += 0.03;
+        var c_a = Math.cos(a), s_a = Math.sin(a);
+        var c_b = Math.cos(b), s_b = Math.sin(b);
+        for (var k = 0; k < x; k++) {
+          b_arr[k] = k % 80 == 79 ? "\n" : " ";
+          z_arr[k] = 0;
+        }
+        for (var j = 0; j < 6.28; j += 0.07) {
+          var ct = Math.cos(j), st = Math.sin(j);
+          for (var i = 0; i < 6.28; i += 0.02) {
+            var sp = Math.sin(i), cp = Math.cos(i);
+            var h = ct + 2;
+            var d = 1 / (sp * h * s_a + st * c_a + 5);
+            var t = sp * h * c_a - st * s_a;
+            var x_coord = 0 | (40 + 30 * d * (cp * h * c_b - t * s_b));
+            var y_coord = 0 | (12 + 15 * d * (cp * h * s_b + t * c_b));
+            var o = x_coord + 80 * y_coord;
+            var n = 0 | (8 * ((st * s_a - sp * ct * c_a) * c_b - sp * ct * s_a - st * c_a - cp * ct * s_b));
+            if (y_coord < 22 && y_coord >= 0 && x_coord >= 0 && x_coord < 79 && d > z_arr[o]) {
+              z_arr[o] = d;
+              b_arr[o] = ".,-~:;=!*#$@"[n > 0 ? n : 0];
+            }
+          }
+        }
+        pre.innerHTML = b_arr.join("");
+      }
+      setInterval(render, 50);
+    })();
+  </script>
+{% endmacro %}
