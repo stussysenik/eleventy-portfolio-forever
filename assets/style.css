@@ -943,6 +943,33 @@ pre code {
 }
 
 /* ─────────────────────────────────────────────
+   FOOTNOTES (Brutalist Minimal)
+   ───────────────────────────────────────────── */
+.footnote-definition {
+  padding-top: var(--space-s);
+  margin-top: var(--space-l);
+  border-top: 1px solid var(--border);
+}
+.footnote-definition-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-right: var(--space-xs);
+}
+.footnote-definition p {
+  display: inline;
+  font-size: var(--text-sm);
+}
+
+.footnote-ref a {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  text-decoration: none;
+  vertical-align: super;
+}
+/* ─────────────────────────────────────────────
    UTILITIES (use sparingly)
    ───────────────────────────────────────────── */
 .font-mono { font-family: var(--font-mono); }

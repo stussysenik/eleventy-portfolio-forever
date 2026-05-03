@@ -45,6 +45,7 @@ Implement a mathematically driven, highest-fidelity generative design system acr
 - [ ] Validate that footnote hyperlinking works flawlessly in the Eleventy markdown rendering.
 
 ### 6. Architecture & Standards Sync
+- [x] Set up a Rust-based layout engine crate (`layout-engine`) with `kasuari` (Cassowary), `taffy` (CSS Grid/Flexbox), and `rapier2d` (2D Physics) dependencies.
 - [ ] Verify that high-bitrate video implementations (when added via Cloudinary or Mux as per `MEDIA_AND_ADMIN.md`) respect the new constraint-based wrappers and OKLCH overlays.
 
 ## Deferred / Next Steps
