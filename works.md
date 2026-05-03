@@ -13,5 +13,9 @@ A chronological index of projects. See the [homepage](/) for the full presentati
   <span class="section-count">{{ works.works.length }}</span>
 </div>
 
-{{ entryList(works.works) }}
+<div id="svelte-works"></div>
+
+<script>
+  window.__WORKS_DATA__ = {{ works.works | dump | safe }};
+</script>
 

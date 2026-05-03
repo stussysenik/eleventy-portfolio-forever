@@ -44,8 +44,12 @@ layout: base.njk
     <span class="section-count">{{ works.works | excludeWip | length }}</span>
   </div>
 
-  {{ entryList(works.works | excludeWip) }}
+  <div id="svelte-works"></div>
 </section>
+
+<script>
+  window.__WORKS_DATA__ = {{ works.works | excludeWip | dump | safe }};
+</script>
 
 <!-- Skills -->
 <!--

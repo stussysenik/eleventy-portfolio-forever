@@ -1,4 +1,6 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
+import eleventyVitePlugin from "@11ty/eleventy-plugin-vite";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import settings from "./_data/settings.js";
@@ -231,6 +233,30 @@ function validatePageFrontMatter(rootDir) {
 
 export default function(eleventyConfig) {
   eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+  
+  // Vite Plugin configuration
+  eleventyConfig.addPlugin(eleventyVitePlugin, {
+    tempFolderName: ".11ty-vite",
+    viteOptions: {
+      plugins: [svelte()],
+      build: {
+        mode: "production",
+        rollupOptions: {
+          output: {
+            assetFileNames: "assets/[name].[hash][extname]",
+            chunkFileNames: "assets/[name].[hash].js",
+            entryFileNames: "assets/[name].[hash].js",
+          },
+        },
+      },
+      resolve: {
+        alias: {
+          "@components": path.resolve(process.cwd(), "_includes/components"),
+        },
+      },
+    },
+  });
+
   eleventyConfig.on("eleventy.before", () => {
     pruneOrphanedOutput(process.cwd(), path.join(process.cwd(), "_site"));
     validatePageFrontMatter(process.cwd());

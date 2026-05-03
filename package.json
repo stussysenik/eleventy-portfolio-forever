@@ -17,6 +17,7 @@
     "check": "bun scripts/check-links.ts",
     "cms:local": "npx decap-server",
     "dev:cms": "concurrently \"bun run dev\" \"bun run cms:local\"",
+    "deploy": "vercel --prod",
     "test": "bunx playwright test --project=chromium",
     "test:ui": "bunx playwright test --ui"
   },
@@ -24,8 +25,12 @@
     "@11ty/eleventy": "^3.1.5"
   },
   "devDependencies": {
+    "@11ty/eleventy-plugin-vite": "^8.0.0",
     "@playwright/test": "^1.59.1",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
     "concurrently": "^9.2.1",
-    "decap-server": "^3.6.2"
+    "decap-server": "^3.6.2",
+    "svelte": "^5.55.5",
+    "vite": "^8.0.10"
   }
 }

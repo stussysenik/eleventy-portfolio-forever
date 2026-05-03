@@ -6,6 +6,7 @@
   <title>{% if title %}{{ title }} — {% endif %}{{ profile.siteConfig.title }}</title>
   <meta name="description" content="{{ profile.profile.shortBio }}">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/main.js"></script>
   <script>
     /* Prevent FOUC — apply saved preferences before first paint */
     (function() {
@@ -40,6 +41,8 @@
   </script>
 </head>
 <body class="page">
+  <div class="custom-cursor"></div>
+  <div id="svelte-hero"></div>
   <a href="#main-content" class="skip-link">Skip to content</a>
   {% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
   
