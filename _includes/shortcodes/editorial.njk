@@ -1,0 +1,9 @@
+{# Editorial Grid shortcode — renders a Cassowary-constrained grid of media #}
+{# Usage: {% editorial_grid "group_name" %} #}
+{% macro editorial_grid(group) %}
+<div class="block--gallery" data-constraint-group="{{ group }}">
+  <is-land on:visible>
+    <slot>The editorial grid component is being loaded. Ensure the layout engine is built.</slot>
+  </is-land>
+</div>
+{% endmacro %}

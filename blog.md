@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Blog
-nav: true
+nav: false
 ---
+permalink: false
 
 # Writing
 
@@ -25,6 +27,7 @@ A deep dive into the history and principles of brutalist architecture and how we
 A technical look at the future of color on the web. We'll compare HEX, RGB, and HSL to the new OKLCH color space and explore how to use Display P3 to create more vibrant and perceptually uniform user interfaces.[^2]
 
 ---
+permalink: false
 
 [^1]: This post was inspired by my work on a generative, white-label portfolio system that used a Rust-based Cassowary layout engine.
 [^2]: Special thanks to the teams at Evil Martians and The A11Y Project for their pioneering work in this space.

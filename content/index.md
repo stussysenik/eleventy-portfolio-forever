@@ -1,7 +1,7 @@
 ---
 title: Home
 nav: false
-layout:
+layoutConfig:
   mode: editorial
   columns: 15
   gap: golden

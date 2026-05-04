@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Philosophy
-nav: true
+nav: false
 ---
+permalink: false
 
 I don't necessarily have ambition but I don't know we don't have an end destination where I...
 

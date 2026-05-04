@@ -1,6 +1,8 @@
 ---
+permalink: false
 title: Contact
-nav: true
+nav: false
 ---
+permalink: false
 
 Write your content here.

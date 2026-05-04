@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Process
-nav: true
+nav: false
 ---
+permalink: false
 
 {% from "macros.njk" import asciiDonut with context %}
 

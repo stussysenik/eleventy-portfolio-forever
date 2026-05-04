@@ -252,6 +252,8 @@ export default function(eleventyConfig) {
       resolve: {
         alias: {
           "@components": path.resolve(process.cwd(), "_includes/components"),
+          "$lib": path.resolve(process.cwd(), "src/lib"),
+          "$state": path.resolve(process.cwd(), "src/state"),
         },
       },
     },

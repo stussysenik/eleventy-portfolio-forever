@@ -1,7 +1,7 @@
 ---
 title: Works
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 {% from "macros.njk" import badge, spacer with context %}

@@ -1,4 +1,6 @@
 ---
+permalink: false
 title: Experiments
-nav: true
+nav: false
 ---
+permalink: false

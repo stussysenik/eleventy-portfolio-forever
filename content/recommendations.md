@@ -1,7 +1,7 @@
 ---
 title: Recommendations
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 

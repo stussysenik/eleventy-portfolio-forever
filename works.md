@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Works
-nav: true
+nav: false
 ---
+permalink: false
 
 {% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
 

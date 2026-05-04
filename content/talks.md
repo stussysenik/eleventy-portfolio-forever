@@ -1,7 +1,7 @@
 ---
 title: Talks
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 {% from "macros.njk" import badge with context %}

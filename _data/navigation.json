@@ -2,36 +2,33 @@
   "categories": [
     {
       "label": "Practice",
-      "pages": ["works", "ios", "free-gifts", "photo-video", "blog"]
+      "pages": ["works", "process", "blog"]
     },
     {
       "label": "Office",
-      "pages": ["about", "cv", "contact"]
+      "pages": ["cv", "talks", "gifts"]
     },
     {
       "label": "Library",
-      "pages": ["likes", "inspiration", "philosophy", "things"]
+      "pages": ["likes", "books", "recommendations", "gallery"]
     },
     {
       "label": "Lab",
-      "pages": ["experiments", "lab", "structure"]
+      "pages": ["lab", "terminal"]
     }
   ],
   "navbarPageOrder": [
     { "page": "works" },
-    { "page": "ios" },
-    { "page": "free-gifts" },
-    { "page": "about" },
+    { "page": "process" },
     { "page": "cv" },
-    { "page": "likes" },
-    { "page": "photo-video" },
-    { "page": "structure" },
+    { "page": "talks" },
     { "page": "blog" },
-    { "page": "contact" },
-    { "page": "experiments" },
-    { "page": "inspiration" },
+    { "page": "likes" },
+    { "page": "books" },
+    { "page": "recommendations" },
+    { "page": "gallery" },
     { "page": "lab" },
-    { "page": "philosophy" },
-    { "page": "things" }
+    { "page": "terminal" },
+    { "page": "gifts" }
   ]
 }

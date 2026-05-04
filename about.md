@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: About
-nav: true
+nav: false
 ---
+permalink: false
 
 {{ profile.profile.longBio }}
 

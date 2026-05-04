@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Structure
-nav: true
+nav: false
 ---
+permalink: false
 
 The main structure I'd like to present via the portfolio is 
 

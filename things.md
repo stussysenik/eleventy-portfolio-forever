@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Things
-nav: true
+nav: false
 ---
+permalink: false
 
 # Things I've lost
 

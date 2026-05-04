@@ -1,7 +1,7 @@
 ---
 title: Lab
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 math: true
 ---

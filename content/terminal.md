@@ -1,7 +1,7 @@
 ---
 title: Terminal
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 math: true
 ---

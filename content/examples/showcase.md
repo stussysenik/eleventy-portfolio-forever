@@ -1,7 +1,7 @@
 ---
 title: Element Showcase
 nav: false
-layout:
+layoutConfig:
   mode: editorial
   columns: 13
   gap: golden

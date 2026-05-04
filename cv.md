@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: CV
-nav: true
+nav: false
 ---
+permalink: false
 
 <div class="reading-mode stack stack-gap">
   <section class="cv-intro stack stack-s">

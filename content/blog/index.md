@@ -1,7 +1,7 @@
 ---
 title: Blog
 nav: true
-layout: blog-index.njk
+layoutConfig: blog-index.njk
 permalink: /blog/
 ---
 

@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Lab
-nav: true
+nav: false
 ---
+permalink: false
 
 # Hi!
 

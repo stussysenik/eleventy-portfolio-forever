@@ -1,7 +1,7 @@
 ---
 title: Books
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 

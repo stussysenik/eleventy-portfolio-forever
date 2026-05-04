@@ -1,0 +1,9 @@
+{# Mux Video shortcode #}
+{# Usage: {% mux_video "playbackId" %} #}
+{% macro mux_video(playbackId) %}
+<div class="block--video">
+  <is-land on:visible>
+    <mux-video-placeholder data-playback-id="{{ playbackId }}"></mux-video-placeholder>
+  </is-land>
+</div>
+{% endmacro %}

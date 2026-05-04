@@ -1,7 +1,7 @@
 ---
 title: Gallery
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 

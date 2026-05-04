@@ -1,0 +1,7 @@
+{# Cloudinary Image shortcode #}
+{# Usage: {% cloudinary_image "src" "aspect" %} #}
+{% macro cloudinary_image(src, aspect) %}
+<figure class="block--image">
+  <img src="{{ src }}" alt="" loading="lazy" data-aspect="{{ aspect }}">
+</figure>
+{% endmacro %}

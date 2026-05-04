@@ -52,7 +52,7 @@ export const frontmatterSchema = z.object({
   title: z.string(),
   nav: z.boolean().optional().default(false),
   draft: z.boolean().optional().default(false),
-  layout: layoutSchema.optional().default({}),
+  layoutConfig: layoutSchema.optional().default({}),
   typography: typographySchema.optional().default({}),
   media: z.array(mediaBlockSchema).optional().default([]),
   math: z.boolean().optional().default(false),

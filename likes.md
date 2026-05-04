@@ -1,4 +1,6 @@
 ---
+permalink: false
 title: Likes
-nav: true
+nav: false
 ---
+permalink: false

@@ -1,7 +1,9 @@
 ---
+permalink: false
 title: Inspiration
-nav: true
+nav: false
 ---
+permalink: false
 \# i'm inspired by
 
 \- Dieter Rams

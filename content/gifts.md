@@ -1,7 +1,7 @@
 ---
 title: Gifts
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 

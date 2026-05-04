@@ -1,7 +1,7 @@
 ---
 title: Likes
 nav: true
-layout:
+layoutConfig:
   mode: editorial
 ---
 
