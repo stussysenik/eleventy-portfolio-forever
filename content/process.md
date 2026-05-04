@@ -22,9 +22,9 @@ layoutConfig:
 
   <pre class="font-mono text-accent" style="font-size: var(--text-xs); line-height: 1.2; background: var(--surface); padding: var(--space-m); overflow-x: auto;">
 +------------+       +--------------+       +--------+
-|  IMAGINE   | ----> |   RE-THINK   | ----> |  SHIP  |
-| gather     |       | compress     |       | verify |
-| signal     | <---- | simplify     | <---- | land   |
+&#124;  IMAGINE   &#124; ----> &#124;   RE-THINK   &#124; ----> &#124;  SHIP  &#124;
+&#124; gather     &#124;       &#124; compress     &#124;       &#124; verify &#124;
+&#124; signal     &#124; <---- &#124; simplify     &#124; <---- &#124; land   &#124;
 +------------+       +--------------+       +--------+
         \___________ feedback stays live ___________/
   </pre>
