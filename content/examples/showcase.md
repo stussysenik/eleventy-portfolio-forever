@@ -1,4 +1,5 @@
 ---
+permalink: /examples/showcase/
 title: Element Showcase
 nav: false
 layoutConfig:

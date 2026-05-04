@@ -1,8 +1,8 @@
 ---
+permalink: /blog/
 title: Blog
 nav: true
 layoutConfig: blog-index.njk
-permalink: /blog/
 ---
 
 <div class="page-hero stack stack-gap container">

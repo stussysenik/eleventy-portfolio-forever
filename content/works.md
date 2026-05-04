@@ -1,4 +1,5 @@
 ---
+permalink: /works/
 title: Works
 nav: true
 layoutConfig:

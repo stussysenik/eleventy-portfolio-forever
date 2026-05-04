@@ -1,4 +1,5 @@
 ---
+permalink: /lab/
 title: Lab
 nav: true
 layoutConfig:

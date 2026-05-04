@@ -1,4 +1,5 @@
 ---
+permalink: /gifts/
 title: Gifts
 nav: true
 layoutConfig:

@@ -1,4 +1,5 @@
 ---
+permalink: /books/
 title: Books
 nav: true
 layoutConfig:

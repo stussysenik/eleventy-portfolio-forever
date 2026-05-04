@@ -1,4 +1,5 @@
 ---
+permalink: /process/
 title: Process
 nav: true
 layoutConfig:

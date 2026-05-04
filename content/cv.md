@@ -1,4 +1,5 @@
 ---
+permalink: /cv/
 title: CV
 nav: true
 layoutConfig:

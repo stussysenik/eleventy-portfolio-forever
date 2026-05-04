@@ -1,4 +1,5 @@
 ---
+permalink: /recommendations/
 title: Recommendations
 nav: true
 layoutConfig:

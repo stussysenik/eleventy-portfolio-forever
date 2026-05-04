@@ -1,4 +1,5 @@
 ---
+permalink: /gallery/
 title: Gallery
 nav: true
 layoutConfig:

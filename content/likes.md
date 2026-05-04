@@ -1,4 +1,5 @@
 ---
+permalink: /likes/
 title: Likes
 nav: true
 layoutConfig:

@@ -1,4 +1,5 @@
 ---
+permalink: /talks/
 title: Talks
 nav: true
 layoutConfig:

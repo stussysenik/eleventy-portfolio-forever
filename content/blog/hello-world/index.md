@@ -1,9 +1,11 @@
 ---
+permalink: /blog/hello-world/
 title: Hello World
 layout: post.njk
 date: 2026-01-15
 tags: [meta, eleventy]
 ---
+permalink: /blog/hello-world/
 
 This is the first post in the digital garden. A space for thinking in public — about design engineering, creative coding, and building at the intersection of art and technology.
 

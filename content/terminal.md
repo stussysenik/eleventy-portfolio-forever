@@ -1,4 +1,5 @@
 ---
+permalink: /terminal/
 title: Terminal
 nav: true
 layoutConfig:
