@@ -22,7 +22,18 @@
     "test:ui": "bunx playwright test --ui"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.5"
+    "@11ty/eleventy": "^3.1.5",
+    "@11ty/is-land": "^5.0.1",
+    "@chenglou/pretext": "^0.0.6",
+    "@electric-sql/pglite": "^0.4.5",
+    "@mux/mux-player": "^3.13.0",
+    "@xstate/svelte": "^5.0.0",
+    "d3-force": "^3.0.0",
+    "d3-selection": "^3.0.0",
+    "katex": "^0.16.45",
+    "protobufjs": "^8.0.3",
+    "xstate": "^5.31.0",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@11ty/eleventy-plugin-vite": "^8.0.0",
