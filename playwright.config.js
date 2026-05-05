@@ -6,6 +6,12 @@ export default defineConfig({
   expect: { timeout: 15000 },
   fullyParallel: false,
   retries: 0,
+  webServer: {
+    command: "python3 -m http.server 3000",
+    cwd: "_site",
+    port: 3000,
+    reuseExistingServer: true,
+  },
   use: {
     baseURL: "http://localhost:3000",
     trace: "on-first-retry",
