@@ -1,9 +1,13 @@
-{# Editorial Grid shortcode — renders a Cassowary-constrained grid of media #}
-{# Usage: {% editorial_grid "group_name" %} #}
-{% macro editorial_grid(group) %}
-<div class="block--gallery" data-constraint-group="{{ group }}">
-  <is-land on:visible>
-    <slot>The editorial grid component is being loaded. Ensure the layout engine is built.</slot>
-  </is-land>
+{# Editorial Grid — Cassowary-constrained layout group #}
+{# Usage: {% editorial_grid "group_name" "columns" %} #}
+{% macro editorial_grid(group, columns) %}
+{% set cols = columns | default(13) %}
+<div
+  class="editorial-grid"
+  data-constraint-group="{{ group }}"
+  data-constraint-cols="{{ cols }}"
+  style="display:grid; grid-template-columns: repeat({{ cols }}, 1fr); gap: var(--space-m);"
+>
+  {{ caller() if caller }}
 </div>
 {% endmacro %}

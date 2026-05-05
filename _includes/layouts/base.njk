@@ -6,6 +6,7 @@
   <title>{% if title %}{{ title }} — {% endif %}{{ profile.siteConfig.title }}</title>
   <meta name="description" content="{{ profile.profile.shortBio }}">
   <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/is-land.js"></script>
   <script type="module" src="/assets/main.js"></script>
   <script>
     /* Prevent FOUC — apply saved preferences before first paint */
@@ -42,7 +43,9 @@
 </head>
 <body class="page">
   <div class="custom-cursor"></div>
-  <div id="svelte-hero"></div>
+  <is-land>
+    <div id="svelte-hero"></div>
+  </is-land>
   <a href="#main-content" class="skip-link">Skip to content</a>
   {% from "macros.njk" import asciiDonut, button, card, badge, spacer, entryList with context %}
   
@@ -247,20 +250,16 @@
       });
     })();
   </script>
-  <script type="module">
-    /* Placeholder for Rust/WASM Layout Engine integration */
-    async function initLayoutEngine() {
-      try {
-        // Future: import init, { LayoutEngine } from "/assets/layout_engine.js";
-        // await init();
-        // window.layoutEngine = new LayoutEngine(window.innerWidth, window.innerHeight);
-        console.log("Layout Engine: Ready for constraint-based evaluators.");
-      } catch (e) {
-        // Silently fail if WASM not yet built
-      }
-    }
-    initLayoutEngine();
+  <is-land>
+    <div id="svelte-layout-renderer"></div>
+  </is-land>
+  <is-land>
+    <div id="svelte-toolbar"></div>
+  </is-land>
+  {% if layoutConfig %}
+  <script>
+    window.__LAYOUT_CONFIG__ = {{ layoutConfig | dump | safe }};
   </script>
-  <div id="svelte-toolbar"></div>
+  {% endif %}
 </body>
 </html>

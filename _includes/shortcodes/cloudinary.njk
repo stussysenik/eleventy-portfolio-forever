@@ -1,7 +1,14 @@
 {# Cloudinary Image shortcode #}
-{# Usage: {% cloudinary_image "src" "aspect" %} #}
-{% macro cloudinary_image(src, aspect) %}
+{# Usage: {% cloudinary_image "src" "aspect" "transform" %} #}
+{% macro cloudinary_image(src, aspect, transform) %}
+{% set ratio = aspect | default("4/3") | replace("/", "by") %}
 <figure class="block--image">
-  <img src="{{ src }}" alt="" loading="lazy" data-aspect="{{ aspect }}">
+  <img
+    src="{% if transform %}https://res.cloudinary.com/{{ src }}?{{ transform }}{% else %}{{ src }}{% endif %}"
+    alt=""
+    loading="lazy"
+    class="aspect-{{ ratio }}"
+    style="width:100%; object-fit:cover;"
+  >
 </figure>
 {% endmacro %}

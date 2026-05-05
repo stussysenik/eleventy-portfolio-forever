@@ -127,10 +127,6 @@
     display: none; /* Hidden by default, shown when svelte-hero is intended to override */
   }
 
-  :global(#svelte-hero) .hero-overlay {
-    display: block;
-  }
-
   .hero-name {
     color: var(--accent);
     text-shadow: 0 0 40px var(--accent-glow);

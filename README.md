@@ -23,7 +23,10 @@ The site uses a responsive sidebar-main architecture designed for clarity and te
 ## Table of Contents
 
 - [Why this exists](#why-this-exists)
+- [Provenance — the four iterations](#provenance--the-four-iterations)
 - [Principles](#principles)
+- [Architecture decisions](#architecture-decisions)
+- [Design methodology](#design-methodology)
 - [Installation](#installation)
 - [Usage](#usage)
 - [Project structure](#project-structure)
@@ -48,6 +51,67 @@ This is a portfolio for humans, not for build tools.
 
 ---
 
+## Provenance — the four iterations
+
+This isn't the first attempt. It's the fourth. Each iteration taught a lesson the next one answered.
+
+### 1. `portfolio-forever` — The Over-Engineered Novice · Jan 5 – Apr 22, 2026 (~3.5 months)
+
+**Astro + Convex + Sanity + Svelte + Cypress + Jest + Vitest + Storybook + Docker + 5 themes + 9 fonts + 50+ npm scripts**
+
+Every tool that felt "professional" got bolted on. Real-time Convex backend. Sanity editorial preview with draft-mode routing. Hiring command centers with XState + nanostores + ts-pattern + remeda. Keyboard shortcuts. Vim-style command palette. Storybook. Four separate test frameworks. Claude API quota ledger. Docker.
+
+50+ npm scripts. Not one removed.
+
+Commits like `feat: hiring command center with nanostores + xstate + ts-pattern + remeda + CSS modules` and `refactor: vision-check rebuild of /hire page — Emil Kowalski + Jakub Krehel + Rauno standards` tell the story: this was a compulsion, not a portfolio. Every commit added *more*. The site was a technology stress-test with a name on it.
+
+**Lesson:** Complexity is a trap. Tool accumulation is not engineering rigor — it's fear of committing to an opinion. A portfolio with Convex, Sanity, Storybook, Jest, Cypress, and Vitest isn't rigorous. It's terrified.
+
+### 2. `ruby-portfolio-forever` — The Overcorrection · Apr 23 – Apr 30, 2026 (~1 week)
+
+**Rails 8.1 + SQLite + SolidQueue + SolidCache + Kamal**
+
+The pendulum swung hard to "convention over configuration." Lasted one week. Rails 8 for a static content site was like driving a semi-truck to deliver a postcard. Active Record, SolidQueue, background jobs — all for a site with zero server requirements.
+
+**Lesson:** The right tool isn't the one with the most conventions. It's the one whose abstraction ceiling matches the problem's ceiling. Static content → static site generator.
+
+### 3. `quartz-portfolio-forever` — The Right Concept, Wrong Cage · Apr 23 – Apr 30, 2026 (~1 week, concurrent with Ruby)
+
+**Quartz v4 + Obsidian-style digital garden + Decap CMS + Cloudinary**
+
+This was close. Markdown-first. Linked-note graph view. "Digital garden" as the paradigm. But Quartz is Jacky Zhao's aesthetic, not yours. The rendering engine belonged to someone else. You couldn't express the design engineering identity inside someone else's box.
+
+The commit `feat: portfolio content, bun support, and personal branding` is notable — the word "branding" appears. You're starting to realize the site IS the identity.
+
+**Lesson:** Markdown-first is correct. SSG is correct. But the rendering engine must be *yours*.
+
+### 4. `eleventy-portfolio-forever` — The Synthesis · Apr 24 – Present
+
+**Eleventy + Bun → fluid CSS → OKLCH → Cassowary constraints → golden ratio typescale → Svelte islands → Rust/Wasm layout engine → XState → protobuf → 4 OpenSpecs**
+
+For the first time, **technology serves the thesis, not the other way around.**
+
+The progression *within* this repo mirrors the outer arc:
+
+| Date | Shift |
+|------|-------|
+| Apr 24 | Start: Eleventy + Bun, fluid CSS, "no frameworks" |
+| Apr 25–27 | CMS, pages, navigation — getting content in |
+| May 1–2 | Sidebar layout, philosophy page, the site takes shape |
+| May 3 | **The inflection point:** Cassowary solver, golden ratio typescale, OKLCH, Rust layout engine crate, OpenSpecs begin |
+| May 4 | Svelte superset, unified data bridge, architecture crystallizes |
+| May 5 | Spatial design runtime OpenSpec, all 13 pages populated, build passes |
+
+On May 3, this stopped being a portfolio and became a design engineering thesis. The OpenSpecs aren't task lists — they're manifestos. "Algorithmic Spatial Engineering for Documents." "Content is Intent, Not Markup." "The Browser is a GPU Target." These aren't technical decisions. They're **positioning statements** about what kind of engineer you are.
+
+The design system *is* the content. OKLCH color science. Golden ratio and perfect fourth typescales — every spacing value, every font size, every gap is mathematically derived. Cassowary constraint solving. The site proves itself.
+
+**Lesson:** Technology should follow vision. 12 days of focused work on the right foundation shipped more than 3.5 months of tool accumulation.
+
+From v0 (Astro + everything) to v4 (Eleventy + purpose) in 3.5 months. The final version took 12 days. You got faster because you got clearer.
+
+---
+
 ## Principles
 
 | Principle | How it's applied |
@@ -59,6 +123,176 @@ This is a portfolio for humans, not for build tools.
 | **Nunjucks for structure** | Layouts and pages that loop over data use `.njk`. |
 | **JS for data** | `_data/*.js` exports plain arrays/objects. Edit data, it renders everywhere. |
 | **No frameworks** | No React, no Vue, no Tailwind. Just HTML, CSS, and a static site generator. |
+
+---
+
+## Architecture decisions
+
+### Why Eleventy (and not Astro, Zola, or Hugo)
+
+| Generator | Verdict | Why |
+|---|---|---|
+| **Astro** | Tried and abandoned (v1) | Astro's flexibility enabled tool accumulation. Islands-first architecture pulled toward Svelte/React for everything, even static chrome. Three months of adding, twelve days of removing. |
+| **Zola / Hugo** | Wrong ecosystem | Single binary, zero JS. Data is static TOML/YAML. No Vite, no Svelte, no `_data/*.js`, no WASM pipeline, no Decap CMS integration. Building a "design engineering thesis" with GPU-target rendering in a no-JS SSG is fighting the tool. |
+| **Eleventy** | Chosen (v4) | Matches the thesis: HTML/CSS/MD are first-class. Zero client JS by default. But — crucially — supports `@11ty/is-land` + Vite + Svelte when you need interactive islands. You opt into complexity, not out of simplicity. |
+
+### Island architecture — when and why
+
+The site uses Svelte 5 islands via `@11ty/is-land` and `@11ty/eleventy-plugin-vite`. This is deliberate, not drift.
+
+**What islands power:**
+- WASM spatial layout engine (Cassowary constraint solver, golden-ratio typescale, GPU-accelerated rendering)
+- XState-driven interactive widgets (command palette, hiring center, design tokens explorer)
+- Protobuf-encoded data bridges and pglite-backed local queries
+
+**What stays static HTML/CSS:**
+- Navbar, footer, theme switcher, font switcher
+- Blog posts, about pages, work listings
+- All content-first, read-only surfaces
+
+The rule: **if it can be HTML, it is HTML.** Islands exist only for computation that requires a runtime — layout engines, state machines, GPU shaders. The README's "no frameworks" principle describes the content layer. The island layer serves the design engineering thesis.
+
+This is not Astro v1's "everything is an island." It's Eleventy's "the island is the exception."
+
+### Who invented islands, and why not just SvelteKit?
+
+"Islands Architecture" was coined by Jason Miller (creator of Preact) in 2020. Astro popularized it as the first framework to ship islands as the default paradigm. `@11ty/is-land` is Eleventy's framework-agnostic implementation — it lazy-loads Svelte/React/Vue components only when they scroll into view (`on:visible`) or the browser goes idle (`on:idle`). No framework lock-in.
+
+**Why not SvelteKit:** SvelteKit is a full application framework — routing, SSR, client hydration across the entire page. For a site where 95% of the surface is static content and 5% is interactive widgets, you pay the framework tax on 100% of the surface. Islands architecture inverts that: pay the framework tax *only* on the 5%.
+
+### When to choose Astro vs Eleventy
+
+| | Choose Astro when | Choose Eleventy when |
+|---|---|---|
+| **Islands** | Islands are the default paradigm, with first-class multi-framework support (Svelte + React + Vue in one project) | Islands are an escape hatch, not the default. `@11ty/is-land` is bolted on, not baked in |
+| **Opinions** | You want Astro's opinions: content collections, file-based routing, image optimization, view transitions | You want zero opinions: you decide file structure, data model, template engine — everything |
+| **Complexity budget** | You're okay with a build pipeline, an `.astro` DSL, and framework-specific config | You want one config file; everything else is HTML/CSS/MD/Nunjucks |
+| **Content model** | You want a typed content layer (`.astro` content collections with Zod schemas) | You want ad-hoc `_data/*.js` files that export arrays — no schema, no ceremony |
+| **Team** | Multiple devs, multiple frameworks, need guardrails | Single dev, personal project, maximum creative control |
+
+The sharpest distinction: Astro gives you a polished island experience but takes opinions. Eleventy gives you nothing — and you bolt on only what your thesis demands. For this project, a "design engineering thesis" where the *absence* of tooling IS the statement, Eleventy wins precisely because it stays out of your way.
+
+---
+
+## Phase 2 Ship Status — May 5, 2026
+
+**26 pages, zero build warnings, 45/53 tests passing (8 CMS proxy failures — needs decap-server).**
+
+| Layer | File | Status |
+|---|---|---|
+| Proto contract | `layout-engine/proto/layout.proto` | ConstraintBatch → GeometryMap schema |
+| Rust Wasm | `layout-engine/src/lib.rs` | `compute_layout()` — Cassowary via kasuari, protobuf serialize/deserialize |
+| JS proto | `src/lib/proto.ts` | protobufjs encode/decode, type-safe TS interfaces |
+| XState actor | `src/state/actors/layout.actor.ts` | Wasm lifecycle + SOLVE communication |
+| State machine | `src/state/site.machine.ts` | `BOOT → HYDRATE → SOLVE → IDLE` with invoke |
+| **Layout intent bridge** | `src/lib/intents.ts` | `layoutConfigToIntents()` — frontmatter → ConstraintIntent[] |
+| Renderer | `_includes/components/LayoutRenderer.svelte` | GeometryMap → positioned overlay |
+| Wiring | `assets/main.js` | Wasm init, resize → SOLVE loop, LayoutRenderer mount |
+| Shortcodes | `eleventy.config.js` | `editorial_grid`, `mux_video`, `cloudinary_image` |
+| Graph DB | `src/lib/graph-db.ts` | PGlite content graph indexing |
+| Build | `scripts/build-wasm.ts` | wasm-pack → assets/ passthrough |
+
+**Pipeline**: `.md frontmatter` → `layoutConfigToIntents()` → `ConstraintBatch (protobuf)` → `Rust/Cassowary` → `GeometryMap (protobuf)` → `LayoutRenderer`
+
+**Phase 3 planned**: MoonBit, Rive, Threlte (Three.js), AccessKit, Convex.
+
+---
+
+## Design methodology
+
+### The golden ratio spacing system
+
+The entire spacing scale is eight values derived from one variable:
+
+```
+--space-3xs = base / φ³
+--space-2xs = base / φ²
+--space-xs  = base / φ
+--space-s   = base
+--space-m   = base × φ
+--space-l   = base × φ²
+--space-xl  = base × φ³
+--space-2xl = base × φ⁴
+--space-3xl = base × φ⁵
+```
+
+And `--base-space` is fluid: `clamp(1rem, 0.9rem + 0.45vw, 1.5rem)`. Change the viewport → the entire scale breathes. No media queries, no breakpoints, no manual adjustments.
+
+These eight tokens are consumed by every layout primitive (`.stack`, `.cluster`, `.center`, `.box`, `.split`) and every component — 105 usage sites across one CSS file. At runtime, the Rust/WASM layout engine derives its own base spacing from viewport dimensions and applies φ for horizontal rhythm, perfect fourth (1.333) for vertical rhythm.
+
+The result: spacing is never a decision. It's a position on a scale.
+
+### Build the system, not the page
+
+Most portfolios are built page-by-page — tweak a margin here, adjust a gap there, until it "looks right." This project works the other way:
+
+1. **Define the primitive once.** A `.stack` layout doesn't care if it contains a blog post or a project card. It applies the golden-ratio rhythm and gets out of the way.
+2. **Let the math compose.** When every element consumes the same scale, composition becomes inevitable rather than accidental. Two components designed separately will sit together correctly because they share the same spatial language.
+3. **Add content, not CSS.** A new blog post is a Markdown file. A new project is an entry in `_data/works.js`. Neither requires touching the stylesheet — the system already knows how to render them.
+4. **The CSS file should shrink over time, not grow.** Every new component should be expressible with existing primitives. If it can't, the primitive set is incomplete — extend it, then reuse it everywhere.
+
+This is the CW&T approach applied to software: build the thing that builds the things. The spacing scale, the layout primitives, the constraint solver — they're not features. They're the factory. The content is the output.
+
+### The typographic voice
+
+The typescale uses a **perfect fourth** (1.333), not the golden ratio. Spacing wants dramatic jumps (φ = 1.618); text readability wants gentler steps. A perfect fourth is the smallest consonant interval in music — it feels natural without calling attention to itself.
+
+```
+--text-2xs = base / 1.333³          — Labels, metadata, legal
+--text-xs  = base / 1.333²          — Captions, footnotes, timestamps
+--text-sm  = base / 1.333           — Supporting text, descriptions
+--text-base = base                  — Body copy (fluid: clamp)
+--text-md  = base × 1.333           — Subheadings, emphasis
+--text-lg  = base × 1.333²          — Section headings
+--text-xl  = base × 1.333³          — Page headings
+--text-2xl = base × 1.333⁴          — Hero titles
+--text-3xl = base × 1.333⁵          — Display
+```
+
+**Font weights** follow a data-driven progression (1.15): `regular → medium → semibold → bold → black`. All derived from a single `--base-weight: 400`. Five weights, no guesswork.
+
+**Line-height:** body = φ (1.618) — the most readable proportion known. Headings = 1.1 (tight, impactful). Secondary prose = 1.7 (airy, reflective). Every line-height is a deliberate choice, not a browser default.
+
+**Measure (line length):** three widths, all mathematically derived:
+```
+--measure-narrow = 30ch × φ            (~48ch, for focused reading)
+--measure        = narrow × 1.333      (~65ch, for body copy)
+--measure-wide   = measure × 1.333     (~86ch, for media-rich layouts)
+```
+
+The classic typographic rule: 45–75 characters per line for optimal readability. All three measures land inside or near this range, and they stay there at every viewport because `--base-size` is fluid.
+
+**Letter-spacing (the invisible voice):**
+- Root: `+0.04em` — breathing room for body text
+- Headings: `-0.03em` — tight, architectural, impactful
+- Nav labels: `+0.1em` — legibility at small sizes
+- Mono blocks: `+0.02em` to `+0.08em` — machine voice distinct from human voice
+
+**Variable fonts** (Inter 100..900, JetBrains Mono 100..800) enable runtime weight interpolation — the browser can render any weight between thin and black, not just the four you bundled.
+
+**OKLCH color** with "liquid black" and "off-white paper feel" — not stark #000 on #FFF. The text sits on a surface that feels like paper, not a screen.
+
+### Communication design — Berghs, RISD, and text as the most human thing
+
+Two schools shape the design philosophy here:
+
+**Berghs School of Communication (Stockholm):** Concept over decoration. Every visual decision must carry meaning. The typeface choice isn't aesthetic — it's strategic. Inter says "modern, neutral, Swiss-pragmatic." Rubik says "warm, approachable, humanist." The ability to switch between them with one data attribute turns font selection into communication, not styling.
+
+**RISD (Rhode Island School of Design):** Material honesty. Making as thinking. The CSS file is the artifact — not a generated output from a pipeline, but a hand-authored document. The spacing scale isn't imported from a library — it's derived from first principles in the file itself. Form follows meaning, not trend.
+
+**Text is the most human thing.** Before images, before interaction, before sound — text is direct thought transfer between minds. A photograph shows you what something looked like. A paragraph tells you what it meant. This is why the typescale gets its own mathematical system (perfect fourth), why line-height uses φ, why measure is constrained, why letter-spacing is tuned per context. The words are the point. Everything else is framing.
+
+**Visual centers.** The mathematical center of a surface is not where the eye goes. The optical center is slightly above — roughly at φ (61.8% from the bottom). All major content blocks use margin/padding ratios that push toward this natural focal point. Negative space below an element is active, not empty — it frames the content the way a mat frames a print. The `.tension-xl` and `.tension-l` utility classes (lines 1262–1263 in `style.css`) exist specifically to create this gravitational pull — large negative spaces that draw the eye toward the content they surround.
+
+### Future: sound design
+
+Communication is multimodal. Sound will enter the design system as:
+- **Ambient texture** — tonal beds that establish the emotional register of a page before a single word is read
+- **Rhythmic reinforcement** — scroll-triggered or viewport-driven sonic events that mirror the golden-ratio spacing rhythm
+- **Typographic voice** — variable font weight animations paired with frequency shifts, so "bold" has a sonic dimension
+- **Spatial audio** — Cassowary-solved positions mapped to stereo panning, making the page layout audible
+
+Same principle as the rest of the system: define the primitive once, derive everything from math, let the content be the output.
 
 ---
 

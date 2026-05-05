@@ -7,3 +7,5 @@ node_modules
 .vercel
 test-results/
 .env*.local
+layout-engine/target/
+layout-engine/pkg/

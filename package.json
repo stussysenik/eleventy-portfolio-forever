@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun scripts/dev.ts",
+    "build:wasm": "bun scripts/build-wasm.ts",
     "build": "bun scripts/build.ts",
     "clean": "rm -rf _site",
     "serve": "bunx @11ty/eleventy --serve --port=3000",
@@ -30,6 +31,7 @@
     "@xstate/svelte": "^5.0.0",
     "d3-force": "^3.0.0",
     "d3-selection": "^3.0.0",
+    "gsap": "^3.15.0",
     "katex": "^0.16.45",
     "protobufjs": "^8.0.3",
     "xstate": "^5.31.0",

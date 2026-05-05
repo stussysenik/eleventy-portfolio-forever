@@ -245,6 +245,8 @@ pre {
   overflow-x: auto;
   max-width: 100%;
   border: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 pre code {
   background: none;
@@ -436,7 +438,7 @@ pre code {
   margin-inline: auto;
 }
 .center-wide {
-  max-width: var(--measure-wide);
+  max-width: min(var(--measure-wide), 100%);
   margin-inline: auto;
 }
 .center-narrow {

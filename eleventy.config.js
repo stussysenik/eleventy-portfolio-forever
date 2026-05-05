@@ -268,6 +268,23 @@ export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("admin");
 
+  // Shortcodes
+  eleventyConfig.addShortcode("editorial_grid", function (group, columns) {
+    const cols = columns || 13;
+    return `<div class="editorial-grid" data-constraint-group="${group}" data-constraint-cols="${cols}" style="display:grid; grid-template-columns: repeat(${cols}, 1fr); gap: var(--space-m);"></div>`;
+  });
+
+  eleventyConfig.addShortcode("mux_video", function (playbackId, aspect) {
+    const ratio = (aspect || "16/9").replace("/", "by");
+    return `<div class="block--video aspect-${ratio}" data-playback-id="${playbackId}"><is-land on:visible><mux-video-placeholder data-playback-id="${playbackId}"></mux-video-placeholder></is-land></div>`;
+  });
+
+  eleventyConfig.addShortcode("cloudinary_image", function (src, aspect, transform) {
+    const ratio = (aspect || "4/3").replace("/", "by");
+    const url = transform ? `https://res.cloudinary.com/${src}?${transform}` : src;
+    return `<figure class="block--image"><img src="${url}" alt="" loading="lazy" class="aspect-${ratio}" style="width:100%; object-fit:cover;"></figure>`;
+  });
+
   // padStart filter for formatting numbers (e.g. 2026.01)
   eleventyConfig.addFilter("padStart", (value, length, char) => {
     return String(value).padStart(length, char || "0");

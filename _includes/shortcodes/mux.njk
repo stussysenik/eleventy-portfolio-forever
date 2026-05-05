@@ -1,7 +1,8 @@
 {# Mux Video shortcode #}
-{# Usage: {% mux_video "playbackId" %} #}
-{% macro mux_video(playbackId) %}
-<div class="block--video">
+{# Usage: {% mux_video "playbackId" "aspect" %} #}
+{% macro mux_video(playbackId, aspect) %}
+{% set ratio = aspect | default("16/9") | replace("/", "by") %}
+<div class="block--video aspect-{{ ratio }}" data-playback-id="{{ playbackId }}">
   <is-land on:visible>
     <mux-video-placeholder data-playback-id="{{ playbackId }}"></mux-video-placeholder>
   </is-land>

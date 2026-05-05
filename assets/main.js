@@ -1,15 +1,20 @@
 import { mount } from 'svelte';
 import { createActor } from 'xstate';
 import { siteMachine } from '$state/site.machine';
+import { layoutActor } from '$state/actors/layout.actor';
 import { browser } from '$lib/shims';
+import { layoutConfigToIntents } from '$lib/intents';
 import Hero from '@components/Hero.svelte';
 import Works from '@components/Works.svelte';
 import BottomToolbar from '@components/BottomToolbar.svelte';
 import AsciiDonut from '@components/AsciiDonut.svelte';
 import WorksLedger from '@components/WorksLedger.svelte';
+import LayoutRenderer from '@components/LayoutRenderer.svelte';
 
-// Initialize XState site machine
-const siteActor = createActor(siteMachine);
+// Initialize XState site machine with layout actor
+const siteActor = createActor(siteMachine, {
+  actors: { layoutActor },
+});
 siteActor.start();
 
 const supersetData = window.__SUPERSET_DATA__ || {};
@@ -17,62 +22,131 @@ const supersetData = window.__SUPERSET_DATA__ || {};
 // Hydrate XState
 siteActor.send({ type: 'HYDRATED' });
 
+// Derive layout intents from page frontmatter and feed to solver
+function requestLayoutSolve() {
+  const layoutConfig = window.__LAYOUT_CONFIG__;
+  if (!layoutConfig) return;
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const intents = layoutConfigToIntents(layoutConfig, vw, vh);
+
+  if (intents.length > 0) {
+    siteActor.send({ type: 'LAYOUT_REQUESTED', intents });
+  }
+}
+
+// Initial solve after Wasm is ready
+const wasmReadyInterval = setInterval(() => {
+  if (siteActor.getSnapshot().context.wasmReady) {
+    clearInterval(wasmReadyInterval);
+    requestLayoutSolve();
+  }
+}, 100);
+
+// Timeout fallback: if Wasm never loads, still try after 3s (CSS fallback active)
+setTimeout(() => {
+  clearInterval(wasmReadyInterval);
+  if (window.__LAYOUT_CONFIG__) {
+    requestLayoutSolve();
+  }
+}, 3000);
+
 if (browser) {
+  let resizeTimeout;
   window.addEventListener('resize', () => {
-    siteActor.send({
-      type: 'RESIZE',
-      width: window.innerWidth,
-      height: window.innerHeight,
-    });
+    clearTimeout(resizeTimeout);
+    resizeTimeout = setTimeout(() => {
+      siteActor.send({
+        type: 'RESIZE',
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+      requestLayoutSolve();
+    }, 200);
   });
 }
 
-// Mount Hero if placeholder exists
-const heroTarget = document.getElementById('svelte-hero');
-if (heroTarget) {
-  mount(Hero, {
-    target: heroTarget,
-    props: { data: supersetData },
-  });
+// Initialize Wasm engine
+async function initWasm() {
+  try {
+    const mod = await import('/assets/layout_engine.js');
+    await mod.default();
+    siteActor.send({ type: 'WASM_READY' });
+    console.log('[wasm] Layout engine ready');
+  } catch (e) {
+    // Wasm not available — CSS fallback active
+  }
+}
+initWasm();
+
+function mountHero(target) {
+  mount(Hero, { target, props: { data: supersetData } });
 }
 
-// Mount Works (playground grid) if placeholder exists
-const worksTarget = document.getElementById('svelte-works');
-if (worksTarget) {
-  mount(Works, {
-    target: worksTarget,
-    props: { works: supersetData.works || [] },
-  });
+function mountWorks(target) {
+  mount(Works, { target, props: { works: supersetData.works || [] } });
 }
 
-// Mount BottomToolbar
-const toolbarTarget = document.getElementById('svelte-toolbar');
-if (toolbarTarget) {
-  mount(BottomToolbar, {
-    target: toolbarTarget,
-    props: {},
-  });
+function mountToolbar(target) {
+  mount(BottomToolbar, { target, props: {} });
 }
 
-// Mount AsciiDonut if placeholder exists
-const donutTarget = document.getElementById('svelte-donut');
-if (donutTarget) {
-  mount(AsciiDonut, {
-    target: donutTarget,
-    props: {},
-  });
+function mountDonut(target) {
+  mount(AsciiDonut, { target, props: {} });
 }
 
-// Mount WorksLedger (colored table) if placeholder exists
-const worksLedgerTarget = document.getElementById('svelte-works-ledger');
-if (worksLedgerTarget) {
-  mount(WorksLedger, {
-    target: worksLedgerTarget,
-    props: {
-      works: supersetData.works || [],
-    },
-  });
+function mountWorksLedger(target) {
+  mount(WorksLedger, { target, props: { works: supersetData.works || [] } });
 }
+
+function mountLayoutRenderer(target) {
+  mount(LayoutRenderer, { target, props: { siteActor } });
+}
+
+// Component mounters keyed by element ID
+const mounters = {
+  'svelte-hero': mountHero,
+  'svelte-works': mountWorks,
+  'svelte-toolbar': mountToolbar,
+  'svelte-donut': mountDonut,
+  'svelte-works-ledger': mountWorksLedger,
+  'svelte-layout-renderer': mountLayoutRenderer,
+};
+
+// Mount all currently-available components
+for (const [id, mounter] of Object.entries(mounters)) {
+  const target = document.getElementById(id);
+  if (target) {
+    mounter(target);
+    target.dataset.svelteMounted = 'true';
+  }
+}
+
+// Watch for <is-land> lazy hydration inserting mount points
+const observer = new MutationObserver((mutations) => {
+  for (const mutation of mutations) {
+    for (const node of mutation.addedNodes) {
+      if (node.nodeType !== Node.ELEMENT_NODE) continue;
+      const id = node.id || (node.firstElementChild && node.firstElementChild.id);
+      const matchId = node.id;
+      if (matchId && mounters[matchId] && !node.dataset.svelteMounted) {
+        mounters[matchId](node);
+        node.dataset.svelteMounted = 'true';
+      }
+      if (node.querySelectorAll) {
+        for (const [id, mounter] of Object.entries(mounters)) {
+          const inner = node.querySelector(`#${id}`);
+          if (inner && !inner.dataset.svelteMounted) {
+            mounter(inner);
+            inner.dataset.svelteMounted = 'true';
+          }
+        }
+      }
+    }
+  }
+});
+observer.observe(document.body, { childList: true, subtree: true });
 
 // Custom Cursor Logic with trailing physics
 const cursor = document.querySelector('.custom-cursor');

@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package layout;
+
+message ConstraintBatch {
+  repeated ConstraintIntent intents = 1;
+  float viewport_width = 2;
+  float viewport_height = 3;
+}
+
+message ConstraintIntent {
+  string id = 1;
+  string type = 2;
+  float min_width = 3;
+  float max_width = 4;
+  float aspect_ratio = 5;
+  int32 priority = 6;
+  string group = 7;
+  repeated string constraints = 8;
+  TextMetrics text_metrics = 9;
+}
+
+message TextMetrics {
+  string text = 1;
+  string font = 2;
+  float measured_width = 3;
+  float measured_height = 4;
+  int32 line_count = 5;
+}
+
+message GeometryMap {
+  repeated GeometryEntry entries = 1;
+  float viewport_width = 2;
+  float viewport_height = 3;
+}
+
+message GeometryEntry {
+  string id = 1;
+  float x = 2;
+  float y = 3;
+  float w = 4;
+  float h = 5;
+  int32 z = 6;
+}

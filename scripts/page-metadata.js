@@ -66,6 +66,12 @@ export function inferPageLayout(inputPath, data = {}) {
     return DEFAULT_PAGE_LAYOUT;
   }
 
+  // content/*.md pages get default layout (posts have explicit layout: post.njk)
+  const normalized = normalizeInputPath(inputPath);
+  if (normalized.startsWith("content/") && normalized.endsWith(".md")) {
+    return DEFAULT_PAGE_LAYOUT;
+  }
+
   return undefined;
 }
 

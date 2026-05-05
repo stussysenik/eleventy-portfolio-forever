@@ -1,9 +1,6 @@
-/**
- * XState Site Machine — Single orchestrator for the entire portfolio
- * States: BOOT → HYDRATE → IDLE
- * Future states: VALIDATE → SOLVE → PAINT (when Wasm is wired)
- */
-import { createMachine, assign } from "xstate";
+import { createMachine, assign, fromPromise } from "xstate";
+import type { ConstraintIntent, GeometryMapOutput } from "$lib/proto";
+import { encodeConstraintBatch, decodeGeometryMap } from "$lib/proto";
 
 export interface SiteContext {
   theme: "light" | "dark";
@@ -11,7 +8,8 @@ export interface SiteContext {
   viewportWidth: number;
   viewportHeight: number;
   wasmReady: boolean;
-  layoutData: Record<string, any> | null;
+  layoutData: GeometryMapOutput | null;
+  layoutIntents: ConstraintIntent[];
 }
 
 export type SiteEvent =
@@ -20,8 +18,8 @@ export type SiteEvent =
   | { type: "TOGGLE_THEME" }
   | { type: "SET_FONT"; font: string }
   | { type: "WASM_READY" }
-  | { type: "LAYOUT_REQUESTED" }
-  | { type: "LAYOUT_COMPLETE"; data: Record<string, any> };
+  | { type: "LAYOUT_REQUESTED"; intents: ConstraintIntent[] }
+  | { type: "LAYOUT_COMPLETE"; data: GeometryMapOutput };
 
 export const siteMachine = createMachine({
   id: "site",
@@ -33,6 +31,7 @@ export const siteMachine = createMachine({
     viewportHeight: 0,
     wasmReady: false,
     layoutData: null,
+    layoutIntents: [],
   } satisfies SiteContext,
   states: {
     boot: {
@@ -84,19 +83,31 @@ export const siteMachine = createMachine({
         },
         LAYOUT_REQUESTED: {
           target: "solving",
+          actions: assign({
+            layoutIntents: ({ event }) => event.intents,
+          }),
         },
       },
     },
     solving: {
-      entry: () => {
-        // Future: call Rust/Wasm via actor
-      },
-      on: {
-        LAYOUT_COMPLETE: {
+      invoke: {
+        src: "layoutActor",
+        input: ({ context }) => ({
+          intents: context.layoutIntents,
+          viewportWidth: context.viewportWidth,
+          viewportHeight: context.viewportHeight,
+        }),
+        onDone: {
           target: "idle",
           actions: assign({
-            layoutData: ({ event }) => event.data,
+            layoutData: ({ event }) => event.output,
           }),
+        },
+        onError: {
+          target: "idle",
+          actions: () => {
+            console.warn("Layout solve failed, using CSS fallback");
+          },
         },
       },
     },

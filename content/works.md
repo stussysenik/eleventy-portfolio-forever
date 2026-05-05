@@ -21,5 +21,7 @@ layoutConfig:
     <h2 class="section-title">Live-Embedded Works</h2>
     <span class="section-count">{{ works.works | excludeWip | length }}</span>
   </div>
-  <div id="svelte-works-ledger"></div>
+  <is-land on:visible>
+    <div id="svelte-works-ledger"></div>
+  </is-land>
 </section>
