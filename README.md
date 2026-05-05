@@ -296,6 +296,101 @@ Same principle as the rest of the system: define the primitive once, derive ever
 
 ---
 
+## Design pressure-test checklist
+
+Before any page, section, or component ships, it should survive these questions. Answer them in a text file, not in CSS. The form follows the answers.
+
+### Intent
+
+| # | Question | Why it matters |
+|---|----------|----------------|
+| 1 | What should someone *feel* when this loads? (Name 1–2 emotions) | Feeling precedes understanding. If you can't name the emotion, the design has no target. |
+| 2 | What single action should they take? | One. Not three. If there's no action, say "read and leave" — that's still an answer. |
+| 3 | What does this page say that the homepage doesn't? | Every page must earn its existence. Overlap = delete or merge. |
+| 4 | What's the first thing they see? (Not the title — the visual entry point) | The eye lands before it reads. Design that entry point deliberately. |
+| 5 | If someone spends 5 seconds here, what should they remember? | The 5-second test. If you can't answer, the page is noise. |
+
+### Structure
+
+| # | Question | Why it matters |
+|---|----------|----------------|
+| 6 | Is the content negotiable or non-negotiable? | Non-negotiable content drives layout. Negotiable content gets cut if it fights the form. |
+| 7 | Does the information hierarchy match the visual hierarchy? | If the third-most-important thing is visually first, the layout is lying. |
+| 8 | Where does the eye go after the entry point? (Trace the scan path) | Good composition guides attention. Accidental composition loses it. |
+| 9 | Is there negative space doing active work (framing, grouping, tension) or passive work (just empty)? | Active negative space is design. Passive negative space is filler. Delete the filler. |
+| 10 | Does this work at 320px, full-screen, and everything between? (No media queries — fluid tokens only) | If it needs a breakpoint, the token system failed. Fix the tokens, not the page. |
+
+### Voice
+
+| # | Question | Why it matters |
+|---|----------|----------------|
+| 11 | Would you say this out loud to someone you respect? | Writing is conversation at a distance. If it sounds like marketing, rewrite it. |
+| 12 | Does the typeface choice carry meaning beyond "looks good"? | Inter = Swiss-pragmatic. Rubik = warm humanist. Graffiti = raw energy. The font *is* the voice. |
+| 13 | Is the line-length within 45–75 characters? | Outside this range, reading becomes work. The `--measure` tokens exist for this reason. |
+| 14 | Could a single sentence replace this paragraph? | Brevity isn't rudeness — it's respect for attention. |
+
+### System
+
+| # | Question | Why it matters |
+|---|----------|----------------|
+| 15 | Can this be built with existing layout primitives (`stack`, `cluster`, `center`, `split`, `box`)? | If no, the primitive set is incomplete — extend it, don't add one-off CSS. |
+| 16 | Does this use tokens (`--space-*`, `--text-*`, `--chroma-*`) or hardcoded values? | Hardcoded values break the system. Tokens compose. |
+| 17 | Will this survive a font switch (Inter → Rubik → Graffiti)? | The design system has 6 fonts. If a layout breaks on font 3, it's fragile. |
+| 18 | Will this survive a theme toggle (light → dark)? | Same layout, different chroma. If contrast collapses, the color tokens need adjusting. |
+
+### The 5-minute smoke test
+
+1. Open the page. Wait 5 seconds. Close it. What do you remember?
+2. Open it at 320px wide. Scroll. Does anything break, overflow, or feel cramped?
+3. Toggle the theme. Toggle the font. Does the page still work?
+4. Read the first paragraph out loud. Does it sound like you?
+5. Remove half the content. Does the page still communicate the essential thing?
+
+If any answer is "no," fix the design, not the checklist.
+
+---
+
+## Resources for evoking
+
+The emotional register of a page is built, not found. These are the references that shaped the design system here.
+
+### Reading
+
+- **Frank Chimero — _The Shape of Design_** — The book on why design exists: to bridge the gap between what is and what could be. Start here.
+- **Matthew Butterick — _Practical Typography_** — Every typographic decision in this system (line-height, measure, letter-spacing, weight progression) traces back to Butterick's web typography rules.
+- **Robert Bringhurst — _The Elements of Typographic Style_** — The bible. The golden-ratio typescale and perfect-fourth vertical rhythm are Bringhurst applied to CSS.
+- **Ellen Lupton — _Thinking with Type_** — How type *behaves* spatially. The sidebar/body split, the negative-space-as-framing philosophy.
+- **Jen Simmons — _Layout Land_ (YouTube)** — Fluid layouts, intrinsic web design, and why media queries are a design smell. The "no breakpoints" principle is Simmons through and through.
+- **Andy Bell — _Every Layout_** — The layout primitives (stack, cluster, center, split, box) are adaptations of Bell's compositional CSS methodology.
+- **Tobias van Schneider — "On Personal Sites"** — Why a personal site should feel like walking into someone's apartment: the objects, the light, the smell. Not a corporate landing page.
+- **Berghs School of Communication — _Strategic Design_ curriculum** — Concept over decoration. Every visual decision carries meaning or it carries nothing.
+- **RISD — _Material Honesty_ philosophy** — Making as thinking. The CSS file is the artifact, not a generated output from a pipeline.
+
+### Doing
+
+- **Open DevTools, not Figma.** Change `--base-size`, `--base-space`, `--chroma-*` in the Styles panel. The design system is live — prototype against real content at real viewport sizes.
+- **Type first.** Write all the copy before touching a single layout. The words should determine the form. If the form comes first, the words become filler.
+- **Remove, don't add.** Every design session should end with less, not more. The `.tension-*` classes exist because deletion creates gravity.
+- **Test with real content at 5 viewport widths.** Not placeholder text. Not lorem ipsum. Real names, real dates, real images. Fiction hides layout problems.
+- **Switch the font.** If Inter works but Rubik breaks, the layout is fragile. The 6-font system is a stress test for spatial decisions.
+- **Switch the theme.** Light → dark → light. If contrast or hierarchy collapses, the color tokens need work.
+
+### References that shaped this project's aesthetic
+
+| Reference | What it contributed |
+|---|---|
+| **CW&T** (Che-Wei Wang & Taylor Levy) | Build the thing that builds the things. The spacing scale and layout primitives are factories, not features. |
+| **Laurel Schwulst** | "My website is a shifting house next to a river of knowledge." A personal site can be a garden, a room, a shelf — not a resume. |
+| **Daniel Eatock** | One idea per project. Radical simplicity as a design methodology. |
+| **Mindy Seu** | The digital archive as personal expression. Curating is creating. |
+| **Bret Victor** | "The humane representation of thought." The browser as a thinking medium, not a consumption medium. |
+| **Olia Lialina** | The early web as a creative medium. Hand-authored HTML/CSS as an artistic statement. |
+| **Dieter Rams** | Good design is as little design as possible. The 10 principles. |
+| **Naoto Fukasawa** | "Super normal" — design that disappears into use. The spacing tokens should never be noticed. |
+| **Oki Sato (nendo)** | Finding the small "!" moment in everyday interactions. The font switcher, the theme toggle, the ASCII donut — small surprises that signal "a human made this." |
+
+---
+
 ## Installation
 
 Requires [Bun](https://bun.sh/).
